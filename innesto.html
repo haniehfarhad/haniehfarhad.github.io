@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Innesto · Hanieh Farhad</title>
+<meta name="claude:search" content="Project page for Innesto, a master thesis that turns a former petrol station in Ispra on Lake Maggiore into a nature and community centre. A generative grid header in the project's green, renders, context maps, water, wind and biodiversity diagrams, a summer and winter section toggle and a scrolling gallery of landscape devices, with a full-screen image viewer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+:root{--acc:#4e7a45}
+.head{position:relative;overflow:hidden;background:var(--acc);color:#fff;cursor:crosshair}
+.head canvas.field{color:#fff}
+.head .band{position:relative;pointer-events:none;padding-top:clamp(56px,10vw,140px)}
+.head h1{font-size:clamp(52px,10vw,132px)}
+.head .meta{display:flex;flex-wrap:wrap;gap:8px 32px;margin-top:20px;font-size:17px}
+.head .meta span{opacity:.8}
+.hero-img{cursor:zoom-in;width:100%;max-height:86vh;object-fit:cover}
+.intro .wrap{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:clamp(24px,5vw,72px)}
+@media(max-width:800px){.intro .wrap{grid-template-columns:minmax(0,1fr)}}
+.intro .lead{font-size:clamp(19px,1.8vw,22px);line-height:1.5}
+.facts{display:grid;gap:14px;align-content:start}
+.facts div{border-top:2px solid var(--acc);padding-top:10px}
+.facts i{display:block;font-style:normal;color:var(--mute);font-size:14px}
+.sec{border-top:1px solid var(--line)}
+.sec .n{color:var(--acc);font-weight:500;margin-bottom:8px}
+figure{margin:0}
+figure img{cursor:zoom-in;border-radius:3px;background:#fff;width:100%}
+figcaption{font-size:14px;color:var(--mute);padding-top:8px}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2vw,24px)}
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.5vw,18px)}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,24px)}
+@media(max-width:800px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.g3,.g2{grid-template-columns:minmax(0,1fr)}}
+.stack{display:grid;gap:clamp(14px,2vw,24px);margin-top:24px}
+.toggle{display:flex;gap:8px;margin:0 0 14px}
+.season{position:relative}
+.season img{transition:opacity .5s}
+.season img+img{position:absolute;inset:0;opacity:0}
+.season.w img:first-child{opacity:0}.season.w img+img{opacity:1}
+.rail{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px}
+.rail figure{flex:0 0 min(78%,620px);scroll-snap-align:start}
+.railnav{display:flex;gap:8px;justify-content:flex-end;margin-bottom:12px}
+.pn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--line)}.pn a{text-decoration:none;padding:clamp(24px,4vw,48px) max(5vw,16px);display:grid;gap:6px}.pn a+a{text-align:right;border-left:1px solid var(--line)}.pn b{font-weight:500;font-size:clamp(20px,2.6vw,32px)}.pn span{color:var(--mute);font-size:14px}
+.next a{text-decoration:none;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.next .big{font-size:clamp(26px,3.4vw,40px);font-weight:500}
+</style>
+</head>
+<body>
+<nav class="top"><a class="me" href="index.html">Hanieh Farhad</a><div class="links"><a href="index.html#work">Work</a><a href="index.html#about">About</a><a href="#contact">Contact</a></div></nav>
+
+<header class="head" id="head">
+<canvas class="field" id="field"></canvas>
+<div class="band"><div class="wrap">
+<div style="opacity:.85">Master thesis · Politecnico di Milano</div>
+<h1>Innesto</h1>
+<div class="meta"><div><span>Location</span> Ispra, Lake Maggiore</div><div><span>Year</span> 2025–26</div><div><span>Type</span> Urban and architectural regeneration</div></div>
+</div></div>
+</header>
+
+<img class="hero-img zoom" src="img/innesto/render-dusk.webp" alt="Innesto at dusk: the nature and community centre with its hexagonal canopy on the street front" width="1448" height="1086">
+
+<section class="band intro"><div class="wrap">
+<div>
+<p class="lead">INNESTO is an urban and architectural regeneration project for Ispra, a small town on the eastern shore of Lake Maggiore. It turns a former petrol station into a nature and community centre: a threshold between architecture, landscape, research and everyday life.</p>
+<p>The analysis showed fragmented habitats, infrastructural barriers, broken pedestrian routes and weak links between public spaces and local activities. Biodiversity and water-sensitive design drive the answer, supported by green corridors, rainwater management, productive landscapes and educational spaces, so that the building works as a regenerative system rather than an isolated object.</p>
+</div>
+<div class="facts">
+<div><i>My role</i>Concept and landscape design, the Rhino 3D model, diagrams, renders and the InDesign report</div>
+<div><i>Team</i>The urban strategy was developed together with the group</div>
+<div><i>Tools</i>Rhino, Adobe Creative Suite, InDesign</div>
+</div>
+</div></section>
+
+<section class="band sec"><div class="wrap">
+<div class="n">Context</div>
+<h2>Ispra sits between the lake and protected parks, but its landscape is fragmented</h2>
+<div class="g2" style="margin-top:24px">
+<figure><img class="zoom" src="img/innesto/context-map.webp" alt="Ispra between Lake Maggiore and the protected areas" loading="lazy"><figcaption>Ispra between Lake Maggiore and the protected areas</figcaption></figure>
+<figure><img class="zoom" src="img/innesto/urban-to-local.webp" alt="From urban to local scale" loading="lazy"><figcaption>From the urban to the local scale</figcaption></figure>
+</div>
+<div class="g4" style="margin-top:24px">
+<figure><img class="zoom" src="img/innesto/networks.webp" alt="Mobility networks map" loading="lazy"><figcaption>Networks</figcaption></figure>
+<figure><img class="zoom" src="img/innesto/uses.webp" alt="Types of uses map" loading="lazy"><figcaption>Types of uses</figcaption></figure>
+<figure><img class="zoom" src="img/innesto/green-voids.webp" alt="Green and open spaces map" loading="lazy"><figcaption>Green voids</figcaption></figure>
+<figure><img class="zoom" src="img/innesto/volumes.webp" alt="Built volumes map" loading="lazy"><figcaption>Built volumes</figcaption></figure>
+</div>
+</div></section>
+
+<section class="band sec"><div class="wrap">
+<div class="n">Strategy</div>
+<h2>Green corridors and water stitch the town back together</h2>
+<div class="stack">
+<figure><img class="zoom" src="img/innesto/urban-strategy.webp" alt="Urban strategy: noise mitigation, ecological connection, water retention and slow mobility" loading="lazy"><figcaption>Urban strategy across Ispra</figcaption></figure>
+<div class="g2">
+<figure><img class="zoom" src="img/innesto/site-diagram.webp" alt="Site diagram of flows and spaces" loading="lazy"><figcaption>Site diagram</figcaption></figure>
+<figure><img class="zoom" src="img/innesto/landscape-section.webp" alt="Landscape section from the urban edge to the ecological core" loading="lazy"><figcaption>From the urban edge to the ecological core</figcaption></figure>
+</div>
+</div>
+</div></section>
+
+<section class="band sec"><div class="wrap">
+<div class="n">Building</div>
+<h2>The building works as a regenerative system</h2>
+<div class="g3" style="margin-top:24px">
+<figure><img class="zoom" src="img/innesto/water-strategy.webp" alt="Water strategy: collect, filter, infiltrate, retain, reuse" loading="lazy"><figcaption>Water: collect, filter, retain, reuse</figcaption></figure>
+<figure><img class="zoom" src="img/innesto/wind-strategy.webp" alt="Wind and ventilation strategy" loading="lazy"><figcaption>Wind and natural ventilation</figcaption></figure>
+<figure><img class="zoom" src="img/innesto/biodiversity.webp" alt="Biodiversity management" loading="lazy"><figcaption>Biodiversity management</figcaption></figure>
+</div>
+<div style="margin-top:36px">
+<div class="toggle" id="seasonBtns"><button class="chip on" data-s="s">Summer</button><button class="chip" data-s="w">Winter</button></div>
+<figure class="season" id="season"><img class="zoom" src="img/innesto/section-summer.webp" alt="Section with summer strategies" loading="lazy"><img class="zoom" src="img/innesto/section-winter.webp" alt="Section with winter strategies" loading="lazy"></figure>
+<figcaption>Sections C-C and D-D with passive and active strategies by season</figcaption>
+</div>
+<div class="g2" style="margin-top:36px">
+<figure><img class="zoom" src="img/innesto/render-dusk.webp" alt="Street view at dusk" loading="lazy"><figcaption>Street front at dusk</figcaption></figure>
+<figure><img class="zoom" src="img/innesto/render-night.webp" alt="Street view at night" loading="lazy"><figcaption>At night</figcaption></figure>
+</div>
+</div></section>
+
+<section class="band sec"><div class="wrap">
+<div class="n">Landscape</div>
+<h2>Small landscape devices bring water, nature and people together</h2>
+<div class="railnav"><button class="chip" id="prev" aria-label="Previous image">←</button><button class="chip" id="next" aria-label="Next image">→</button></div>
+<div class="rail" id="rail"></div>
+</div></section>
+
+<nav class="pn"><a href="project.html#structural-weak-point-analyzer"><span>← Previous</span><b>Structural Weak-Point Analyzer</b></a><a href="project.html#porta-verde"><span>Next →</span><b>Porta Verde</b></a></nav>
+
+<footer class="band" id="contact"><div class="wrap">
+<div class="big">Hanieh Farhad</div>
+<div class="contacts">
+<a href="mailto:haniehhffarhad@gmail.com">haniehhffarhad@gmail.com</a>
+<a href="https://www.linkedin.com/in/haniehfarhad/">LinkedIn · Hanieh Farhad</a>
+<a href="https://www.instagram.com/haniehhffarhad/">Instagram · @haniehhffarhad</a>
+</div>
+</div></footer>
+
+<div id="lb" role="dialog" aria-label="Image viewer"><div><img id="lbImg" alt=""><p id="lbCap"></p></div></div>
+
+<script src="grid.js"></script>
+<script>
+{
+makeField(document.getElementById('field'),{colors:['#ffffff','#c9e3b8','#e6d36a']});
+const D=[['device-canopy','Hexagonal canopies collect rainwater above a local food market'],['device-pond','Shaded seating around a natural pond'],['device-splash','A splash garden under a rain-harvesting dome'],['device-workshop','Workshop and exhibition area under a light canopy'],['device-bike','Bike parking with a water-harvesting canopy and outdoor classroom']];
+const rail=document.getElementById('rail');
+rail.innerHTML=D.map(([f,c])=>`<figure><img class="zoom" src="img/innesto/${f}.webp" alt="${c}" loading="lazy"><figcaption>${c}</figcaption></figure>`).join('');
+const step=d=>{const w=rail.querySelector('figure').getBoundingClientRect().width+16;rail.scrollBy({left:d*w,behavior:'smooth'})};
+document.getElementById('prev').addEventListener('click',()=>step(-1));
+document.getElementById('next').addEventListener('click',()=>step(1));
+rail.addEventListener('keydown',e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
+const sb=document.getElementById('seasonBtns'),se=document.getElementById('season');
+sb.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;sb.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===b));se.classList.toggle('w',b.dataset.s==='w')});
+const lb=document.getElementById('lb'),li=document.getElementById('lbImg'),lc=document.getElementById('lbCap');
+document.addEventListener('click',e=>{const im=e.target.closest('img.zoom');
+ if(im){const vis=im.closest('.season')?[...se.querySelectorAll('img')][se.classList.contains('w')?1:0]:im;li.src=vis.src;li.alt=vis.alt;lc.textContent=vis.alt;lb.classList.add('on');return}
+ if(e.target.closest('#lb'))lb.classList.remove('on')});
+addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('on')});
+}
+</script>
+</body>
+</html>

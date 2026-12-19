@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project · Hanieh Farhad</title>
+<meta name="claude:search" content="Project page template for an architecture portfolio. Each project opens with a generative line grid header in its own accent colour, a large render, the project text, role and key facts, then sections of diagrams, drawings and renders, with a full-screen image viewer and links to the previous and next project.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.head{position:relative;overflow:hidden;background:var(--acc);color:#fff;cursor:crosshair}
+.head canvas.field{color:#fff}
+.head .band{position:relative;pointer-events:none;padding-top:clamp(56px,10vw,140px)}
+.head h1{font-size:clamp(46px,9vw,120px)}
+.head .kick{opacity:.85}
+.head .sub{font-size:clamp(19px,2vw,24px);margin-top:10px}
+.hero-img{cursor:zoom-in;width:100%;max-height:86vh;object-fit:cover;background:var(--soft)}
+.hero-img.contain{object-fit:contain;max-height:none;padding:clamp(16px,4vw,48px);background:var(--soft)}
+.intro .wrap{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:clamp(24px,5vw,72px)}
+@media(max-width:800px){.intro .wrap{grid-template-columns:minmax(0,1fr)}}
+.intro .lead{font-size:clamp(18px,1.6vw,20px);line-height:1.6}
+.facts{display:grid;gap:14px;align-content:start}
+.facts div{border-top:2px solid var(--acc);padding-top:10px}
+.facts i{display:block;font-style:normal;color:var(--mute);font-size:14px}
+.sec{border-top:1px solid var(--line)}
+.sec h2{font-size:clamp(24px,2.6vw,34px)}
+.gal{display:grid;gap:clamp(12px,1.8vw,22px);margin-top:20px;grid-template-columns:repeat(var(--n,2),minmax(0,1fr))}
+@media(max-width:800px){.gal{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.gal{grid-template-columns:minmax(0,1fr)}}
+.gal.masonry{display:block;columns:3 280px;column-gap:clamp(12px,1.8vw,22px)}
+.gal.masonry figure{break-inside:avoid;margin-bottom:clamp(12px,1.8vw,22px)}
+figure{margin:0}
+figure img{cursor:zoom-in;border-radius:3px;background:var(--soft);width:100%}
+.gal:not(.masonry) figure img{aspect-ratio:4/3;object-fit:contain;background:#fff;border:1px solid var(--line)}
+.gal.wide figure img{aspect-ratio:auto}
+figcaption{font-size:14px;color:var(--mute);padding-top:8px}
+.pn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;border-top:1px solid var(--line)}
+.pn a{text-decoration:none;padding:clamp(24px,4vw,48px) max(5vw,16px);display:grid;gap:6px}
+.pn a+a{text-align:right;border-left:1px solid var(--line)}
+.pn b{font-weight:500;font-size:clamp(20px,2.6vw,32px)}
+.pn a:hover b{color:var(--c)}
+.pn span{color:var(--mute);font-size:14px}
+.missing{padding:20vh 16px;text-align:center}
+</style>
+</head>
+<body>
+<nav class="top"><a class="me" href="index.html">Hanieh Farhad</a><div class="links"><a href="index.html#work">Work</a><a href="index.html#about">About</a><a href="#contact">Contact</a></div></nav>
+<main id="main"></main>
+<footer class="band" id="contact"><div class="wrap">
+<div class="big">Hanieh Farhad</div>
+<div class="contacts">
+<a href="mailto:haniehhffarhad@gmail.com">haniehhffarhad@gmail.com</a>
+<a href="https://www.linkedin.com/in/haniehfarhad/">LinkedIn · Hanieh Farhad</a>
+<a href="https://www.instagram.com/haniehhffarhad/">Instagram · @haniehhffarhad</a>
+</div>
+</div></footer>
+<div id="lb" role="dialog" aria-label="Image viewer"><div><img id="lbImg" alt=""><p id="lbCap"></p></div></div>
+<script src="grid.js"></script>
+<script src="projects.js"></script>
+<script>
+{
+const esc=s=>String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const P=window.PROJECTS, main=document.getElementById('main');
+const href=p=>p.url||('project.html#'+p.slug);
+const fig=(im,cls='')=>`<figure><img class="zoom" src="${esc(im.src)}" alt="${esc(im.cap)}" loading="lazy"><figcaption>${esc(im.cap)}</figcaption></figure>`;
+const render=()=>{
+ const slug=location.hash.slice(1)||'maison-macaya';
+ const i=P.findIndex(p=>p.slug===slug), p=P[i];
+ if(!p||p.url){ if(p&&p.url){location.replace(p.url);return} main.innerHTML='<div class="missing"><h2>Project not found</h2><p><a href="index.html#work">Back to all projects</a></p></div>';return}
+ document.title=p.name+' · Hanieh Farhad';
+ document.documentElement.style.setProperty('--acc',p.c);
+ const prev=P[(i-1+P.length)%P.length], next=P[(i+1)%P.length];
+ const secs=p.sections.map(s=>{
+   const n=s.imgs.length, masonry=p.gallery, wide=n<=2;
+   const cols=n===1?1:n===2?2:n===4?2:3;
+   return `<section class="band sec"><div class="wrap">${s.title?`<h2>${esc(s.title)}</h2>`:''}<div class="gal${masonry?' masonry':''}${wide?' wide':''}" style="--n:${cols}">${s.imgs.map(im=>fig(im)).join('')}</div></div></section>`}).join('');
+ main.innerHTML=`
+ <header class="head"><canvas class="field" id="field"></canvas><div class="band"><div class="wrap">
+  <div class="kick">${esc(p.cat==='Art'?'Art':p.cat+(p.cat==='Professional'?' work':' project'))}${p.place&&p.cat!=='Art'?' · '+esc(p.place):''}${p.year?' · '+esc(p.year):''}</div>
+  <h1>${esc(p.name)}</h1><div class="sub">${esc(p.sub)}</div></div></div></header>
+ <img class="hero-img zoom${p.contain?' contain':''}" src="${esc(p.hero.src)}" alt="${esc(p.hero.cap)}">
+ ${p.text?`<section class="band intro"><div class="wrap"><div><p class="lead">${esc(p.text)}</p></div><div class="facts">${p.role?`<div><i>My role</i>${esc(p.role)}</div>`:''}${p.facts.map(([k,v])=>`<div><i>${esc(k)}</i>${esc(v)}</div>`).join('')}</div></div></section>`:''}
+ ${secs}
+ <nav class="pn"><a href="${href(prev)}" style="--c:${prev.c}"><span>← Previous</span><b>${esc(prev.name)}</b></a><a href="${href(next)}" style="--c:${next.c}"><span>Next →</span><b>${esc(next.name)}</b></a></nav>`;
+ makeField(document.getElementById('field'),{colors:['#ffffff']});
+ scrollTo(0,0);
+};
+render();
+addEventListener('hashchange',()=>location.reload());
+const lb=document.getElementById('lb'),li=document.getElementById('lbImg'),lc=document.getElementById('lbCap');
+document.addEventListener('click',e=>{const im=e.target.closest('img.zoom');
+ if(im){li.src=im.src;li.alt=im.alt;lc.textContent=im.alt;lb.classList.add('on');return}
+ if(e.target.closest('#lb'))lb.classList.remove('on')});
+addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('on')});
+}
+</script>
+</body>
+</html>

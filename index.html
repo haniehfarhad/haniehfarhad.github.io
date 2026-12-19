@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hanieh Farhad portfolio</title>
+<meta name="claude:search" content="Portfolio website prototype for a building and architectural engineer. The home page has a generative line grid that turns towards the cursor behind the name, a filterable project index where hovering a render shows its diagram, an about section and contacts. White pages, Futura-like type and one accent colour per project.">
+<meta name="description" content="Hanieh Farhad, Building and Architectural Engineer in Milan. Computational design, sustainable architecture and urban regeneration.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.hero{position:relative;min-height:min(92vh,860px);display:flex;align-items:flex-end;overflow:hidden;cursor:crosshair;border-bottom:1px solid var(--line)}
+.hero .txt{position:relative;pointer-events:none;width:100%}
+.hero .txt .wrap{display:grid;gap:18px}
+.hero .role{font-size:clamp(19px,2vw,24px)}
+.hero .hint{font-size:14px;color:var(--mute)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:clamp(14px,2vw,24px)}
+.card{text-decoration:none;display:block;transition:opacity .3s}
+.card .pic{position:relative;aspect-ratio:4/3;border-radius:4px;overflow:hidden;background:var(--soft)}
+.card .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .5s,transform .8s}
+.card .pic .dg{opacity:0;object-fit:contain;background:#fff}
+.card:hover .pic .dg,.card:focus-visible .pic .dg{opacity:1}
+.card:hover .pic .rd{transform:scale(1.03)}
+.card .ph{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:15px}
+.card .ph::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,transparent 0 14px,rgba(255,255,255,.12) 14px 15px)}
+.card .cap{display:flex;justify-content:space-between;gap:12px;padding-top:12px;align-items:baseline}
+.card .cap b{font-weight:500;font-size:19px}
+.card .cap b::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--c);margin-right:10px;vertical-align:2px}
+.card .cap span{font-size:14px;color:var(--mute);text-align:right}
+.card.dim{opacity:.15;pointer-events:none}
+.card.soon{cursor:default}
+.about{background:var(--soft)}
+.about .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(24px,5vw,72px);align-items:center}
+@media(max-width:760px){.about .wrap{grid-template-columns:minmax(0,1fr)}}
+.about .me{display:grid;gap:16px;align-content:start}
+.about .me img{width:100%;height:auto;max-width:320px;aspect-ratio:1;object-fit:cover;border-radius:50%}
+.about .nm{font-size:22px;font-weight:500}
+.about .traits{margin-top:6px;color:var(--acc)}
+.about .bio p{font-size:clamp(17px,1.5vw,19px)}
+.about .cols{margin-top:clamp(32px,5vw,64px);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,3vw,40px);align-items:start}
+@media(max-width:900px){.about .cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.about .cols{grid-template-columns:minmax(0,1fr)}}
+.about .cols h3{font-size:15px;color:var(--mute);font-weight:400;border-top:2px solid var(--ink);padding-top:10px;margin-bottom:10px}
+.about .cols li{list-style:none;margin:0 0 8px}.about .cols ul{margin:0;padding:0}
+.about .cols li i{display:block;font-style:normal;color:var(--mute);font-size:14px}
+</style>
+</head>
+<body>
+<nav class="top"><a class="me" href="index.html">Hanieh Farhad</a><div class="links"><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a></div></nav>
+
+<header class="hero" id="hero">
+<canvas class="field" id="field"></canvas>
+<div class="txt band"><div class="wrap">
+<h1>Hanieh Farhad</h1>
+<div class="role">Building and Architectural Engineer, Milan</div>
+<div class="mute">Computational design · Sustainable architecture · Urban regeneration</div>
+<div class="hint">Move over the grid. Click to change its colour.</div>
+</div></div>
+</header>
+
+<section class="band" id="work"><div class="wrap">
+<h2>Selected work</h2>
+<div class="filters" id="filters"></div>
+<div class="grid" id="grid"></div>
+
+</div></section>
+
+<section class="band about" id="about"><div class="wrap">
+<div class="me">
+<img src="img/portrait-2.webp" alt="Portrait of Hanieh Farhad" width="1200" height="1200" loading="lazy">
+<div><div class="nm">Hanieh Farhad</div><div class="mute">Building and Architectural Engineer · Milan</div><div class="traits">Hardworking · Precise · Creative</div></div>
+</div>
+<div class="bio">
+<h2>Happiest in the early phase of a project</h2>
+<p>I am an architect based in Milan, with a master’s degree in Building and Architectural Engineering from Politecnico di Milano. I am happiest in the early phase of a project: finding the concept, drawing the diagrams and making the visuals that explain it. Computational design is the part that challenges me most, and where I lose track of time.</p>
+<p>Today I work at GG-Loop on residential and hospitality projects, and I build my own tools to test daylight and structure early in design.</p>
+</div>
+</div>
+<div class="wrap cols" id="cols"></div>
+</section>
+
+<footer class="band" id="contact"><div class="wrap">
+<div><div class="big">Let's talk about a project.</div><p class="mute" style="margin-top:10px">CV available on request.</p></div>
+<div class="contacts">
+<a href="mailto:haniehhffarhad@gmail.com">haniehhffarhad@gmail.com</a>
+<a href="https://www.linkedin.com/in/haniehfarhad/">LinkedIn · Hanieh Farhad</a>
+<a href="https://www.instagram.com/haniehhffarhad/">Instagram · @haniehhffarhad</a>
+</div>
+</div></footer>
+
+<script src="grid.js"></script>
+<script src="projects.js"></script>
+<script>
+{
+const P=window.PROJECTS;
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const field=makeField(document.getElementById('field'),{colors:[...new Set(P.map(p=>p.c))]});
+const grid=document.getElementById('grid');
+grid.innerHTML=P.map(p=>{
+ const url=p.url||('project.html#'+p.slug);
+ const pic=`<img class="rd" src="${esc(p.hero.src)}" alt="${esc(p.name)}" loading="lazy">`+(p.dg?`<img class="dg" src="${esc(p.dg)}" alt="${esc(p.name)} diagram" loading="lazy">`:'');
+ return `<a class="card" href="${url}" data-k="${esc([p.cat,...(p.tags||[])].join('|'))}" style="--c:${p.c}" data-c="${p.c}"><div class="pic">${pic}</div><div class="cap"><b>${esc(p.name)}</b><span>${esc([p.place,p.year].filter(Boolean).join(' · '))}</span></div></a>`}).join('');
+grid.addEventListener('pointerover',e=>{const c=e.target.closest('.card');if(c)field.setColor(c.dataset.c)});
+const F=['All','Professional','Master','Bachelor','Art','Computational','Landscape'];
+const fl=document.getElementById('filters');
+fl.innerHTML=F.map((f,i)=>`<button class="chip${i?'':' on'}" data-f="${f}">${f}</button>`).join('');
+fl.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;fl.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===b));
+ grid.querySelectorAll('.card').forEach(c=>c.classList.toggle('dim',b.dataset.f!=='All'&&!c.dataset.k.split('|').includes(b.dataset.f)))});
+const C=[['Experience',[['GG-Loop, Milan','2025 – present'],['Index Lab, Politecnico di Milano','2025, 3 months'],['Raahro Design Studio, Tehran','2023 – 24'],['Farhad Mehr, Tehran','2021 – 22'],['Alumgostar, Tehran','2020 – 21, 3 months']]],
+['Education',[['MSc Building and Architectural Engineering','Politecnico di Milano'],['BSc Architectural Engineering','Tehran']]],
+['Tools',[['Rhino · Grasshopper · Revit · AutoCAD',''],['Adobe Creative Suite · Enscape',''],['ClimateStudio · Ladybug',''],['Unity · Python','']]],
+['Languages',[['Persian',''],['English','C1'],['Italian','A2']]]];
+document.getElementById('cols').innerHTML=C.map(([h,l])=>`<div><h3>${h}</h3><ul>${l.map(([a,b])=>`<li>${a}${b?`<i>${b}</i>`:''}</li>`).join('')}</ul></div>`).join('');
+}
+</script>
+</body>
+</html>
