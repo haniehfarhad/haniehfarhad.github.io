@@ -32,19 +32,98 @@
 .card.dim{opacity:.15;pointer-events:none}
 .card.soon{cursor:default}
 .about{background:var(--soft)}
-.about .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(24px,5vw,72px);align-items:center}
-@media(max-width:760px){.about .wrap{grid-template-columns:minmax(0,1fr)}}
-.about .me{display:grid;gap:16px;align-content:start}
-.about .me img{width:100%;height:auto;max-width:320px;aspect-ratio:1;object-fit:cover;border-radius:50%}
-.about .nm{font-size:22px;font-weight:500}
-.about .traits{margin-top:6px;color:var(--acc)}
-.about .bio p{font-size:clamp(17px,1.5vw,19px)}
-.about .cols{margin-top:clamp(32px,5vw,64px);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,3vw,40px);align-items:start}
-@media(max-width:900px){.about .cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:480px){.about .cols{grid-template-columns:minmax(0,1fr)}}
-.about .cols h3{font-size:15px;color:var(--mute);font-weight:400;border-top:2px solid var(--ink);padding-top:10px;margin-bottom:10px}
-.about .cols li{list-style:none;margin:0 0 8px}.about .cols ul{margin:0;padding:0}
-.about .cols li i{display:block;font-style:normal;color:var(--mute);font-size:14px}
+.about .wrap>*+*{margin-top:clamp(56px,8vw,110px)}
+.about h3.k{font-size:15px;color:var(--mute);font-weight:400;border-top:2px solid var(--ink);padding-top:10px;margin:0 0 22px;display:flex;justify-content:space-between;gap:12px}
+.about h3.k span{color:var(--mute)}
+.ab-top{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
+.ab-top img{width:clamp(150px,20vw,260px);height:auto;aspect-ratio:1;object-fit:cover;border-radius:50%}
+.ab-top h2{font-size:clamp(30px,4.4vw,58px);line-height:1.08;font-weight:400;margin:0 0 18px;letter-spacing:-.01em}
+.ab-top h2 em{font-style:normal;color:var(--acc)}
+.ab-top .lead{font-size:clamp(17px,1.6vw,20px);max-width:44em;margin:0}
+.stats{display:flex;flex-wrap:wrap;gap:clamp(20px,4vw,56px);margin-top:26px}
+.stats b{display:block;font-size:clamp(32px,3.6vw,46px);font-weight:300;line-height:1}
+.stats span{font-size:14px;color:var(--mute)}
+@media(max-width:640px){.ab-top{grid-template-columns:minmax(0,1fr)}}
+/* process */
+.proc{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;position:relative;counter-reset:st}
+.proc::before{content:"";position:absolute;left:0;right:0;top:46px;height:1px;background:var(--line)}
+.proc::after{content:"";position:absolute;left:0;top:46px;height:2px;margin-top:-.5px;width:var(--pw,0%);background:var(--ink);transition:width 1.6s cubic-bezier(.4,0,.2,1)}
+.st{position:relative;padding:0 clamp(6px,1vw,14px);text-decoration:none;display:block;counter-increment:st}
+.st .ic{position:relative;z-index:1;width:92px;height:92px;border-radius:50%;background:var(--bg);border:1px solid var(--line);display:grid;place-items:center;transition:border-color .3s,transform .3s}
+.st svg{width:62px;height:62px;overflow:visible}
+.st svg *{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.st svg .f{fill:var(--c);stroke:none;opacity:0;transition:opacity .6s}
+.st svg .dw{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.1s ease}
+.proc.in .st svg .dw{stroke-dashoffset:0}
+.proc.in .st svg .f{opacity:var(--o,.8)}
+.st .n{font-size:13px;color:var(--mute);margin:16px 0 2px}
+.st .n::before{content:"0" counter(st) " "}
+.st b{display:block;font-weight:500;font-size:19px;line-height:1.25}
+.st p{font-size:15px;color:var(--mute);margin:6px 0 10px;line-height:1.45}
+.st .eg{font-size:14px;color:var(--ink);border-bottom:1px solid var(--c);}
+.st .th{position:absolute;left:clamp(6px,1vw,14px);bottom:calc(100% - 30px);width:min(220px,90%);aspect-ratio:4/3;border-radius:4px;overflow:hidden;background:#fff;box-shadow:0 10px 30px rgba(0,0,0,.18);opacity:0;transform:translateY(8px);transition:opacity .3s,transform .3s;pointer-events:none;z-index:3}
+.st .th img{width:100%;height:100%;object-fit:contain}
+.st:hover .ic,.st:focus-visible .ic{border-color:var(--c);transform:scale(1.06);color:var(--c)}
+.st:hover .th,.st:focus-visible .th{opacity:1;transform:none}
+@media(max-width:980px){.proc{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:40px}.proc::before,.proc::after{display:none}}
+@media(max-width:560px){.proc{grid-template-columns:minmax(0,1fr)}.st{display:grid;grid-template-columns:92px minmax(0,1fr);gap:0 18px}.st .n{margin-top:6px}.st>div:last-child{grid-column:2}.st .ic{grid-row:1/span 2}.st .th{display:none}}
+/* venn + map */
+.two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,5vw,72px);align-items:start}
+@media(max-width:900px){.two{grid-template-columns:minmax(0,1fr)}}
+.venn{width:100%;max-width:460px;height:auto;display:block;margin:0 auto}
+.venn circle{fill:var(--c);fill-opacity:.1;stroke:var(--c);stroke-width:1.5;transition:fill-opacity .3s;cursor:default}
+.venn g:hover circle,.venn g:focus circle{fill-opacity:.24}
+.venn g:focus{outline:none}
+.venn text{fill:var(--ink);font:13px Jost,system-ui,sans-serif}
+.venn text.h{font-size:16px;font-weight:500;fill:var(--c)}
+.venn .me{font-size:12px;fill:var(--mute)}
+.venn circle.dot{fill:var(--ink);fill-opacity:1;stroke:none}
+.venn g{transform-origin:200px 170px;transform:scale(.6);opacity:0;transition:transform 1s cubic-bezier(.3,1.4,.5,1),opacity .6s}
+.venn.in g{transform:none;opacity:1}.venn.in g:nth-of-type(2){transition-delay:.15s}.venn.in g:nth-of-type(3){transition-delay:.3s}
+.map{width:100%;height:auto;display:block;overflow:visible}
+.map .grid-d{fill:var(--line)}
+.map .route{fill:none;stroke:var(--ink);stroke-width:1.5;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.6s ease}
+.map .route.d{stroke-dasharray:none}
+.map.in .route{stroke-dashoffset:0}
+.map .home{stroke-dasharray:.012 .012}
+.map.in .home{stroke-dashoffset:0}
+.map .brk{stroke:var(--mute);stroke-width:1.5;fill:none}
+.map .pt{cursor:pointer}
+.map .pt circle.r{fill:var(--c);fill-opacity:.18;stroke:var(--c);stroke-width:1.5;transition:fill-opacity .3s,r .3s}
+.map .pt circle.c{fill:var(--c)}
+.map .pt:hover circle.r,.map .pt:focus circle.r,.map .pt.on circle.r{fill-opacity:.45}
+.map .pt:focus{outline:none}
+.map text{fill:var(--ink);font:14px Jost,system-ui,sans-serif}
+.map text.s{fill:var(--mute);font-size:12px}
+.map text.j{fill:var(--mute);font-size:12px;font-style:italic}
+.mlist{min-height:64px;margin-top:14px;font-size:15px}
+.mlist b{font-weight:500}
+.mlist a{margin-right:14px;white-space:nowrap;text-decoration:none;border-bottom:1px solid var(--c)}
+/* timeline */
+.tl{position:relative}
+.tl .ax b{font-weight:400}.tl .ax{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));margin-left:var(--lw);font-size:13px;color:var(--mute);border-bottom:1px solid var(--line);padding-bottom:6px}
+.tl .row{display:grid;grid-template-columns:var(--lw) minmax(0,1fr);align-items:center;min-height:44px;border-bottom:1px solid var(--line)}
+.tl .row .lb{font-size:15px;padding-right:12px;line-height:1.25}
+.tl .row .lb i{display:block;font-style:normal;color:var(--mute);font-size:13px}
+.tl .tr{position:relative;height:100%;background:repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px calc(100% / var(--n)))}
+.tl .bar{position:absolute;top:50%;height:12px;margin-top:-6px;border-radius:6px;background:var(--c);left:var(--x);width:0;transition:width 1.2s cubic-bezier(.4,0,.2,1)}
+.tl.in .bar{width:var(--w)}
+.tl .bar.now::after{content:"";position:absolute;right:-5px;top:-3px;width:18px;height:18px;border-radius:50%;background:var(--c);opacity:.35;animation:pl 2s infinite}
+@keyframes pl{50%{transform:scale(1.6);opacity:0}}
+.tl{--lw:clamp(150px,24vw,300px)}
+@media(max-width:600px){.tl{--lw:120px}.tl .row .lb{font-size:13px}.tl .ax b{display:none}.tl .ax span::before{content:"’"}.map text.s{display:none}.map text{font-size:17px}}
+.ed{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,56px);margin-top:40px}
+@media(max-width:700px){.ed{grid-template-columns:minmax(0,1fr)}}
+.ed ul{margin:0;padding:0;list-style:none}.ed li{margin:0 0 12px}.ed li i{display:block;font-style:normal;color:var(--mute);font-size:14px}
+.lang li{display:grid;grid-template-columns:90px minmax(0,1fr) 60px;gap:12px;align-items:center}
+.lang .m{display:flex;gap:4px}.lang .m s{flex:1;height:8px;border-radius:2px;background:var(--line)}.lang .m s.y{background:var(--ink)}
+.lang em{font-style:normal;color:var(--mute);font-size:14px}
+details.full{border-top:1px solid var(--line);padding-top:18px}
+details.full summary{cursor:pointer;font-size:17px;list-style:none;display:inline-flex;gap:10px;align-items:center;min-height:44px}
+details.full summary::before{content:"+";display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;border:1px solid var(--ink);transition:transform .3s}
+details.full[open] summary::before{transform:rotate(45deg)}
+details.full p{max-width:46em;font-size:clamp(16px,1.4vw,18px)}
+@media(prefers-reduced-motion:reduce){.about *{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
@@ -68,18 +147,56 @@
 </div></section>
 
 <section class="band about" id="about"><div class="wrap">
-<div class="me">
+
+<div class="ab-top">
 <img src="img/portrait-2.webp" alt="Portrait of Hanieh Farhad" width="1200" height="1200" loading="lazy">
-<div><div class="nm">Hanieh Farhad</div><div class="mute">Building and Architectural Engineer · Milan</div><div class="traits">Hardworking · Precise · Creative</div></div>
-</div>
-<div class="bio">
-<h2>Happiest in the early phase of a project</h2>
-<p>I am an architect based in Milan, with a master’s degree in Building and Architectural Engineering from Politecnico di Milano. I am happiest in the early phase of a project: finding the concept, drawing the diagrams and making the visuals that explain it. Computational design is the part that challenges me most, and where I lose track of time.</p>
-<p>Today I work at GG-Loop on residential and hospitality projects, and I build my own tools to test daylight and structure early in design.</p>
+<div>
+<h2>From the first idea<br>to the <em>last detail</em>.</h2>
+<p class="lead">Building and Architectural Engineer in Milan, working where architecture, computation and sustainability meet. Hardworking, precise and creative.</p>
+<div class="stats" id="stats"></div>
 </div>
 </div>
-<div class="wrap cols" id="cols"></div>
-</section>
+
+<div>
+<h3 class="k">How I work <span>Hover a step to see it in a project</span></h3>
+<div class="proc" id="proc"></div>
+</div>
+
+<div class="two">
+<div>
+<h3 class="k">Where I work</h3>
+<svg class="venn" id="venn" viewBox="0 0 400 340" role="img" aria-label="Three overlapping fields: architecture, computation and sustainability, with the tools used in each">
+<g tabindex="0" style="--c:#2d6ca3"><circle cx="150" cy="130" r="110"/><text class="h" x="112" y="70" text-anchor="middle">Architecture</text><text x="95" y="94" text-anchor="middle">Rhino</text><text x="95" y="112" text-anchor="middle">Revit</text><text x="95" y="130" text-anchor="middle">AutoCAD</text><text x="95" y="148" text-anchor="middle">Adobe</text><text x="95" y="166" text-anchor="middle">Enscape</text></g>
+<g tabindex="0" style="--c:#7a5ba6"><circle cx="250" cy="130" r="110"/><text class="h" x="303" y="88" text-anchor="middle">Computation</text><text x="306" y="112" text-anchor="middle">Grasshopper</text><text x="310" y="130" text-anchor="middle">Python</text><text x="310" y="148" text-anchor="middle">Unity</text></g>
+<g tabindex="0" style="--c:#4e7a45"><circle cx="200" cy="215" r="110"/><text class="h" x="200" y="262" text-anchor="middle">Sustainability</text><text x="200" y="285" text-anchor="middle">ClimateStudio</text><text x="200" y="303" text-anchor="middle">Ladybug</text></g>
+<circle class="dot" cx="200" cy="160" r="4"/><text class="me" x="200" y="180" text-anchor="middle">me</text>
+</svg>
+</div>
+<div>
+<h3 class="k">Where my projects are <span>Tap a place</span></h3>
+<svg class="map" id="map" viewBox="0 0 600 300" role="img" aria-label="Schematic map of project locations"></svg>
+<div class="mlist" id="mlist" aria-live="polite"></div>
+</div>
+</div>
+
+<div>
+<h3 class="k">Experience</h3>
+<div class="tl" id="tl"></div>
+<div class="ed">
+<div><h3 class="k">Education</h3><ul>
+<li>MSc Building and Architectural Engineering<i>Politecnico di Milano</i></li>
+<li>BSc Architectural Engineering<i>Shahid Beheshti University, Tehran</i></li></ul></div>
+<div><h3 class="k">Languages</h3><ul class="lang" id="lang"></ul></div>
+</div>
+</div>
+
+<details class="full"><summary>Read the full story</summary>
+<p>I am a Building and Architectural Engineer based in Milan, trained in Tehran and at Politecnico di Milano. My work sits where architecture, computation and sustainability meet, and I follow a project through every stage: shaping the concept, drawing the diagrams that explain it, developing plans and models, and resolving the details that make it buildable.</p>
+<p>At GG-Loop I work on residential and hospitality projects in Albania and France, from massing and floor plans to Rhino and Revit models, façade design, permit drawings and construction details, and the visuals that present them. Alongside this, I conceived two browser-based tools that read a Rhino model and check daylight and structure while the design develops, so decisions rest on evidence rather than intuition.</p>
+<p>My master’s thesis, INNESTO, turns a former petrol station on Lake Maggiore into a nature and community centre led by biodiversity and water. At Index Lab I took part in research on multi-robot systems for construction and post-disaster recovery. Before Milan, I worked in studios in Tehran on housing, interiors, a built villa complex by the Caspian Sea and the steel details of the Iran Mall amphitheatre.</p>
+</details>
+
+</div></section>
 
 <footer class="band" id="contact"><div class="wrap">
 <div><div class="big">Let's talk about a project.</div><p class="mute" style="margin-top:10px">CV available on request.</p></div>
@@ -109,11 +226,59 @@ const fl=document.getElementById('filters');
 fl.innerHTML=F.map((f,i)=>`<button class="chip${i?'':' on'}" data-f="${f}">${f}</button>`).join('');
 fl.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;fl.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===b));
  grid.querySelectorAll('.card').forEach(c=>c.classList.toggle('dim',b.dataset.f!=='All'&&!c.dataset.k.split('|').includes(b.dataset.f)))});
-const C=[['Experience',[['GG-Loop, Milan','2025 – present'],['Index Lab, Politecnico di Milano','2025, 3 months'],['Raahro Design Studio, Tehran','2023 – 24'],['Farhad Mehr, Tehran','2021 – 22'],['Alumgostar, Tehran','2020 – 21, 3 months']]],
-['Education',[['MSc Building and Architectural Engineering','Politecnico di Milano'],['BSc Architectural Engineering','Tehran']]],
-['Tools',[['Rhino · Grasshopper · Revit · AutoCAD',''],['Adobe Creative Suite · Enscape',''],['ClimateStudio · Ladybug',''],['Unity · Python','']]],
-['Languages',[['Persian',''],['English','C1'],['Italian','A2']]]];
-document.getElementById('cols').innerHTML=C.map(([h,l])=>`<div><h3>${h}</h3><ul>${l.map(([a,b])=>`<li>${a}${b?`<i>${b}</i>`:''}</li>`).join('')}</ul></div>`).join('');
+/* ---------- About ---------- */
+const bySlug=Object.fromEntries(P.map(p=>[p.slug,p]));
+const href=p=>p.url||('project.html#'+p.slug);
+const reveal=(el,fn)=>{if(!el)return;if(!('IntersectionObserver' in window)){el.classList.add('in');fn&&fn();return}
+ const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){el.classList.add('in');fn&&fn();io.disconnect()}},{threshold:.25});io.observe(el)};
+/* stats */
+const CL={paris:{n:'Paris',k:'France',x:70,y:105,l:'t'},milan:{n:'Milan & Lake Maggiore',k:'Italy',x:160,y:130,l:'b'},tirana:{n:'Tirana',k:'Albania',x:255,y:185,l:'r'},tehran:{n:'Tehran & the Caspian',k:'Iran',x:405,y:205,l:'b'},sendai:{n:'Sendai',k:'Japan',x:555,y:150,l:'t'}};
+const where=p=>{const t=(p.place||'');return /Tirana|Albania/.test(t)?'tirana':/Paris/.test(t)?'paris':/Milan|Ispra/.test(t)?'milan':/Tehran|Mazandaran/.test(t)?'tehran':/Japan/.test(t)?'sendai':null};
+const groups={};P.forEach(p=>{const w=where(p);if(w)(groups[w]=groups[w]||[]).push(p)});
+const nProj=P.filter(p=>p.cat!=='Art').length;
+document.getElementById('stats').innerHTML=[[nProj,'projects'],[Object.keys(groups).length,'countries'],[new Date().getFullYear()-2020,'years in practice'],[2,'design tools built']].map(([n,l])=>`<div><b>${n}</b><span>${l}</span></div>`).join('');
+/* process */
+const ST=[
+ ['Concept','Finding the idea that holds the whole project together.','innesto','img/innesto/water-strategy.webp','<path class="dw" pathLength="1" d="M8 46c4-22 30-34 44-22 12 10 2 30-14 26-14-4-10-24 6-28 14-3 22 8 20 20"/><circle class="f" cx="50" cy="16" r="6" style="--o:.9"/>'],
+ ['Diagrams','Explaining the idea so anyone can read it at a glance.','porta-verde','img/porta-verde/form-finding-5.webp','<circle class="dw" pathLength="1" cx="12" cy="14" r="7"/><circle class="dw" pathLength="1" cx="50" cy="14" r="7"/><circle class="dw" pathLength="1" cx="31" cy="48" r="9"/><path class="dw" pathLength="1" d="M19 14h24M16 20l9 20M46 20l-9 20"/><circle class="f" cx="31" cy="48" r="4"/>'],
+ ['Plans & models','Floor plans and Rhino and Revit models that make it real.','seastra','img/seastra/drawings-revit-1.webp','<path class="dw" pathLength="1" d="M4 8h54v46H4zM4 30h22M26 8v30M40 30h18M40 30v24"/><rect class="f" x="40" y="31" width="17" height="22" style="--o:.35"/>'],
+ ['Details','Resolving how it is built, down to the façade panel.','maison-macaya','img/maison-macaya/permit-drawings-3.webp','<path class="dw" pathLength="1" d="M10 4v54M22 4v54M28 4v54M46 4v54"/><path class="dw" pathLength="1" d="M10 12l12 8M10 24l12 8M10 36l12 8M10 48l12 8"/><path class="dw" pathLength="1" d="M46 18h10M46 30h10M46 42h10"/><rect class="f" x="23" y="4" width="4" height="54" style="--o:.7"/>'],
+ ['Analysis & tools','Testing daylight and structure, and building tools to do it.','daylight-slab-analyzer','img/daylight-slab-analyzer/diagram.webp','<path class="dw" pathLength="1" d="M4 4h54v54H4z"/>'+[...Array(16)].map((_,i)=>`<rect class="f" x="${6+(i%4)*13}" y="${6+Math.floor(i/4)*13}" width="11" height="11" style="--o:${(.15+.8*((i%4+Math.floor(i/4))/6)).toFixed(2)}"/>`).join('')],
+ ['Visuals','Images that tell the story of the finished project.','seastra','img/seastra/renders-1.webp','<path class="dw" pathLength="1" d="M4 10h54v42H4z"/><path class="dw" pathLength="1" d="M4 44l16-14 12 10 10-8 16 12"/><circle class="f" cx="44" cy="22" r="5"/>']];
+document.getElementById('proc').innerHTML=ST.map(([t,d,s,img,svg])=>{const p=bySlug[s]||{};const c=p.c||'var(--acc)';
+ return `<a class="st" href="${href(p)}" style="--c:${c}" data-c="${c}"><span class="th"><img src="${img}" alt="" loading="lazy"></span><div class="ic"><svg viewBox="0 0 62 62" aria-hidden="true">${svg}</svg></div><div><div class="n"></div><b>${t}</b><p>${d}</p><span class="eg">See it in ${esc(p.name||'')} →</span></div></a>`}).join('');
+reveal(document.getElementById('proc'),()=>document.getElementById('proc').style.setProperty('--pw','100%'));
+reveal(document.getElementById('venn'));
+/* map */
+const map=document.getElementById('map'),ml=document.getElementById('mlist');
+let dots='';for(let x=10;x<600;x+=20)for(let y=10;y<300;y+=20)dots+=`<circle class="grid-d" cx="${x}" cy="${y}" r="1"/>`;
+const arc=(a,b,h)=>{const mx=(a.x+b.x)/2,my=(a.y+b.y)/2-h;return `M${a.x} ${a.y}Q${mx} ${my} ${b.x} ${b.y}`};
+const M=CL.milan;
+let svg=dots+
+ `<path class="route home" pathLength="1" d="${arc(CL.tehran,M,90)}"/><text class="j" x="300" y="98" text-anchor="middle">Tehran → Milan</text>`+
+ `<path class="route" pathLength="1" d="${arc(M,CL.paris,30)}"/><path class="route" pathLength="1" d="${arc(M,CL.tirana,30)}"/>`+
+ `<path class="route" pathLength="1" style="stroke-dasharray:.006 .01;opacity:.5" d="${arc(M,CL.sendai,150)}"/>`+
+ `<path class="brk" d="M478 230l8-16M486 230l8-16"/>`;
+const keys=Object.keys(CL).filter(k=>groups[k]);
+svg+=keys.map(k=>{const g=CL[k],n=groups[k].length,r=7+Math.sqrt(n)*6,c=groups[k][0].c;
+ let lx=g.x,ly,an='middle';if(g.l==='t')ly=g.y-r-24;else if(g.l==='b')ly=g.y+r+18;else{lx=g.x+r+10;ly=g.y-2;an='start'}
+ return `<g class="pt" tabindex="0" role="button" data-k="${k}" style="--c:${c}" data-c="${c}"><circle class="r" cx="${g.x}" cy="${g.y}" r="${r}"/><circle class="c" cx="${g.x}" cy="${g.y}" r="3"/><text x="${lx}" y="${ly}" text-anchor="${an}">${g.n}</text><text class="s" x="${lx}" y="${ly+15}" text-anchor="${an}">${g.k} · ${n} project${n>1?'s':''}</text></g>`}).join('');
+map.innerHTML=svg;
+const pick=k=>{map.querySelectorAll('.pt').forEach(e=>e.classList.toggle('on',e.dataset.k===k));const g=CL[k];
+ ml.innerHTML=`<b>${g.n}, ${g.k}</b><br>`+groups[k].map(p=>`<a href="${href(p)}" style="--c:${p.c}" data-c="${p.c}">${esc(p.name)}</a>`).join('')};
+map.addEventListener('pointerover',e=>{const g=e.target.closest('.pt');if(g)pick(g.dataset.k)});
+map.addEventListener('click',e=>{const g=e.target.closest('.pt');if(g)pick(g.dataset.k)});
+map.addEventListener('focusin',e=>{const g=e.target.closest('.pt');if(g)pick(g.dataset.k)});
+map.addEventListener('keydown',e=>{const g=e.target.closest('.pt');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pick(g.dataset.k)}});
+pick('milan');reveal(map);
+/* timeline */
+const Y0=2020,Y1=2027,NOW=new Date().getFullYear()+new Date().getMonth()/12;
+const EX=[['GG-Loop, Milan','2025 – present',2025.25,NOW,'#1a7a7a',1],['Index Lab, Politecnico di Milano','Research, 2025, 3 months',2025,2025.25,'#3b4ba8'],['Raahro Design Studio, Tehran','2023 – 24',2023,2024.5,'#94653f'],['Farhad Mehr, Tehran','2021 – 22',2021,2022.5,'#4a6f8a'],['Alumgostar, Tehran','2020 – 21, 3 months',2020.75,2021,'#5c6670']];
+const pct=v=>((v-Y0)/(Y1-Y0)*100).toFixed(2)+'%';
+const tl=document.getElementById('tl');tl.style.setProperty('--n',Y1-Y0);
+tl.innerHTML=`<div class="ax">${[...Array(Y1-Y0)].map((_,i)=>`<span><b>20</b>${String(Y0+i).slice(2)}</span>`).join('')}</div>`+EX.map(([a,b,s,e,c,now])=>`<div class="row"><div class="lb">${a}<i>${b}</i></div><div class="tr"><span class="bar${now?' now':''}" style="--c:${c};--x:${pct(s)};--w:calc(${pct(e)} - ${pct(s)})" data-c="${c}"></span></div></div>`).join('');
+reveal(tl);
+document.getElementById('lang').innerHTML=[['Persian','Native',6],['English','C1',5],['Italian','A2',2]].map(([l,v,n])=>`<li><span>${l}</span><span class="m">${[...Array(6)].map((_,i)=>`<s class="${i<n?'y':''}"></s>`).join('')}</span><em>${v}</em></li>`).join('');
 }
 </script>
 </body>
