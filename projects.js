@@ -10,6 +10,8 @@
   - To add an image to a section, copy one line like this inside "imgs": [ ... ]
         {"src": "img/seastra/renders-3.jpg", "cap": "My caption"},
     (every line ends with a comma except the last one in the list)
+  - "dg" is the diagram that shows when the mouse is over the project on the homepage.
+  - The order of the blocks is the order on the site: move a whole block to move a project.
   - "c" is the project's accent colour, "cat" is its filter (Professional, Master, Bachelor, Art),
     "tags" adds extra filters (Computational, Landscape).
   - Images: JPG or WebP, about 1800 px wide, under ~400 KB each.
@@ -20,120 +22,38 @@
 */
 window.PROJECTS = [
  {
-  "slug": "maison-macaya",
-  "name": "Maison Macaya",
-  "cat": "Professional",
-  "c": "#b5562a",
-  "place": "Paris",
+  "slug": "innesto",
+  "name": "Innesto",
+  "cat": "Master",
+  "c": "#4e7a45",
+  "place": "Ispra",
   "year": "2025–26",
-  "sub": "Extension and vertical expansion",
+  "sub": "Architecture as an ecotone · thesis",
   "tags": [
-   "Computational"
+   "Landscape"
   ],
-  "text": "The project extends and partly raises a single-family house on rue des Belles Vues in Paris. The existing house is attached to a taller building on one side, while its garage meets a low construction on the other. A continuous folded roof recomposes these different heights, rising from the low garage side towards the taller neighbour and staying within the 9 m ridge and 6 m eaves limits of the local PLUi. The new rear extension is wrapped in a perforated Corten steel mesh, a “filter pavilion” that gives the house a new, light façade while the floors and roof are built in cross-laminated timber.",
-  "role": "I built the complete 3D model and prepared the PCMI permit set. In Rhino and Grasshopper I developed the parametric workflows for the folded roof and the Corten façade, plus the analytical diagrams and PLUi zoning graphics.",
-  "facts": [
-   [
-    "Location",
-    "Paris, France"
-   ],
-   [
-    "Year",
-    "2025–26"
-   ],
-   [
-    "Type",
-    "Single-family house"
-   ],
-   [
-    "Role",
-    "Architectural team member"
-   ]
-  ],
+  "url": "innesto.html",
   "hero": {
-   "src": "img/maison-macaya/hero.webp",
-   "cap": "North façade with the perforated Corten filter pavilion"
+   "src": "img/innesto/render-dusk.webp",
+   "cap": ""
   },
-  "dg": "img/maison-macaya/context-volume-1.webp",
-  "sections": [
-   {
-    "title": "Context and volume",
-    "imgs": [
-     {
-      "src": "img/maison-macaya/context-volume-1.webp",
-      "cap": "Volume studies: the sloped roof recomposes the heights of the neighbours"
-     },
-     {
-      "src": "img/maison-macaya/context-volume-2.webp",
-      "cap": "The existing house from the garden"
-     },
-     {
-      "src": "img/maison-macaya/context-volume-3.webp",
-      "cap": "Rue des Belles Vues"
-     },
-     {
-      "src": "img/maison-macaya/context-volume-4.webp",
-      "cap": "Neighbouring buildings along the street"
-     },
-     {
-      "src": "img/maison-macaya/context-volume-5.webp",
-      "cap": "Urban insertion and height analysis for the PLUi"
-     }
-    ]
-   },
-   {
-    "title": "Permit drawings",
-    "imgs": [
-     {
-      "src": "img/maison-macaya/permit-drawings-1.webp",
-      "cap": "PCMI permit set: plans and elevations"
-     },
-     {
-      "src": "img/maison-macaya/permit-drawings-2.webp",
-      "cap": "PCMI permit set: section"
-     },
-     {
-      "src": "img/maison-macaya/permit-drawings-3.webp",
-      "cap": "Detail of the perforated Corten panels"
-     }
-    ]
-   },
-   {
-    "title": "Interiors",
-    "imgs": [
-     {
-      "src": "img/maison-macaya/interiors-1.webp",
-      "cap": "Bedroom behind the perforated Corten screen"
-     },
-     {
-      "src": "img/maison-macaya/interiors-2.webp",
-      "cap": "Living and dining space under the folded roof"
-     },
-     {
-      "src": "img/maison-macaya/interiors-3.webp",
-      "cap": "Kitchen and library wall"
-     }
-    ]
-   }
-  ],
-  "contain": false,
-  "gallery": false
+  "dg": "img/innesto/water-strategy.webp"
  },
  {
-  "slug": "faliraya",
-  "name": "Faliraya",
+  "slug": "seastra",
+  "name": "Seastra",
   "cat": "Professional",
-  "c": "#a0651e",
-  "place": "Qyteti Studenti, Tirana",
+  "c": "#1a7a7a",
+  "place": "Golem, Albania",
   "year": "2025–26",
-  "sub": "Residential complex",
+  "sub": "Aparthotel by the Adriatic",
   "tags": [],
-  "text": "Faliraya is a residential complex of about 34,000 m² on a 4,587 m² plot in the Qyteti Studenti district of Tirana. The brief asked for two buildings with a mix of one-, two- and three-bedroom flats, shops and a supermarket at street level, and two underground parking floors. The concept comes from the skifter, a bird of precise, directional flight: the two volumes of different heights read as a pair of wings, with carved, stepped massing that catches light and opens views to the city. The banded façades refer to Illyrian Cyclopean masonry, shared by the Balkans and Puglia, and abstract the logic of feathers in warm stone tones.",
-  "role": "I designed the floor plans and unit layouts, contributed to the Rhino model of the stepped massing and banded façade, developed the concept diagrams and façade details, and created the Enscape visualisations, refined with AI.",
+  "text": "Seastra is an aparthotel on the Adriatic coast at Golem, near Kavajë in Albania: about 42,000 m² on a 12,149 m² plot, organised in four buildings of up to 13 floors. Instead of one large block, the programme is broken into sculptural volumes whose stepped, softened forms take after the weathered rocks along the shore. Deep terraces shade the apartments and turn them towards the sea, stone-like façade modules give the buildings a natural texture, and built-in planters let vegetation grow along every edge. Between the buildings, pools and gardens form a shared courtyard.",
+  "role": "I joined after the concept stage and worked on the Rhino and Revit models, the renders and visuals, and the façade mock-up pavilion: a full-scale test of the stone-textured 3D panels, glazing and built-in planters.",
   "facts": [
    [
     "Location",
-    "Qyteti Studenti, Tirana"
+    "Golem, Kavajë, Albania"
    ],
    [
     "Year",
@@ -141,7 +61,7 @@ window.PROJECTS = [
    ],
    [
     "Size",
-    "~34,000 m² on a 4,587 m² plot"
+    "~42,000 m² on a 12,149 m² plot"
    ],
    [
     "Role",
@@ -149,46 +69,54 @@ window.PROJECTS = [
    ]
   ],
   "hero": {
-   "src": "img/faliraya/hero.webp",
-   "cap": "The two wings in the evening light"
+   "src": "img/seastra/hero.webp",
+   "cap": "Terraced façade with planters"
   },
-  "dg": "img/faliraya/concept-1.webp",
+  "dg": "img/seastra/concept-4.webp",
   "sections": [
    {
-    "title": "Concept: six steps from plot to façade",
+    "title": "Concept: from plot to sculptural massing",
     "imgs": [
      {
-      "src": "img/faliraya/concept-1.webp",
-      "cap": "Context analysis"
+      "src": "img/seastra/concept-1.webp",
+      "cap": "Massing step 1"
      },
      {
-      "src": "img/faliraya/concept-2.webp",
-      "cap": "Mass extrusion"
+      "src": "img/seastra/concept-2.webp",
+      "cap": "Massing step 2"
      },
      {
-      "src": "img/faliraya/concept-3.webp",
-      "cap": "Shaped by light and context"
+      "src": "img/seastra/concept-3.webp",
+      "cap": "Massing step 3"
      },
      {
-      "src": "img/faliraya/concept-4.webp",
-      "cap": "Stepped green terraces"
+      "src": "img/seastra/concept-4.webp",
+      "cap": "Massing step 4"
      },
      {
-      "src": "img/faliraya/concept-5.webp",
-      "cap": "Programme"
+      "src": "img/seastra/concept-5.webp",
+      "cap": "Massing step 5"
      },
      {
-      "src": "img/faliraya/concept-6.webp",
-      "cap": "Façade"
+      "src": "img/seastra/concept-6.webp",
+      "cap": "Massing step 6"
      }
     ]
    },
    {
-    "title": "Plan, section and levels",
+    "title": "Drawings from the Revit model",
     "imgs": [
      {
-      "src": "img/faliraya/plan-section-1.webp",
-      "cap": "Exploded levels with the unit mix, from level −1 to level 24"
+      "src": "img/seastra/drawings-revit-1.webp",
+      "cap": "Ground floor plan"
+     },
+     {
+      "src": "img/seastra/drawings-revit-2.webp",
+      "cap": "Plan"
+     },
+     {
+      "src": "img/seastra/drawings-revit-3.webp",
+      "cap": "Elevation of the three buildings"
      }
     ]
    },
@@ -196,16 +124,12 @@ window.PROJECTS = [
     "title": "Renders",
     "imgs": [
      {
-      "src": "img/faliraya/renders-1.webp",
-      "cap": "The towers from the street"
+      "src": "img/seastra/renders-1.webp",
+      "cap": "Terrace massing study"
      },
      {
-      "src": "img/faliraya/renders-2.webp",
-      "cap": "Banded façade among the vegetation"
-     },
-     {
-      "src": "img/faliraya/renders-3.webp",
-      "cap": "Apartment interior with loggia"
+      "src": "img/seastra/renders-2.webp",
+      "cap": "Terrace massing study"
      }
     ]
    }
@@ -248,7 +172,7 @@ window.PROJECTS = [
    "src": "img/centaurea/hero.webp",
    "cap": "Curved terraces with cascading greenery"
   },
-  "dg": "img/centaurea/diagrams-plans-2.webp",
+  "dg": "img/centaurea/concept-2.webp",
   "sections": [
    {
     "title": "Concept: six steps from plot to masterplan",
@@ -334,20 +258,20 @@ window.PROJECTS = [
   "gallery": false
  },
  {
-  "slug": "seastra",
-  "name": "Seastra",
+  "slug": "faliraya",
+  "name": "Faliraya",
   "cat": "Professional",
-  "c": "#1a7a7a",
-  "place": "Golem, Albania",
+  "c": "#a0651e",
+  "place": "Qyteti Studenti, Tirana",
   "year": "2025–26",
-  "sub": "Aparthotel by the Adriatic",
+  "sub": "Residential complex",
   "tags": [],
-  "text": "Seastra is an aparthotel on the Adriatic coast at Golem, near Kavajë in Albania: about 42,000 m² on a 12,149 m² plot, organised in four buildings of up to 13 floors. Instead of one large block, the programme is broken into sculptural volumes whose stepped, softened forms take after the weathered rocks along the shore. Deep terraces shade the apartments and turn them towards the sea, stone-like façade modules give the buildings a natural texture, and built-in planters let vegetation grow along every edge. Between the buildings, pools and gardens form a shared courtyard.",
-  "role": "I joined after the concept stage and worked on the Rhino and Revit models, the renders and visuals, and the façade mock-up pavilion: a full-scale test of the stone-textured 3D panels, glazing and built-in planters.",
+  "text": "Faliraya is a residential complex of about 34,000 m² on a 4,587 m² plot in the Qyteti Studenti district of Tirana. The brief asked for two buildings with a mix of one-, two- and three-bedroom flats, shops and a supermarket at street level, and two underground parking floors. The concept comes from the skifter, a bird of precise, directional flight: the two volumes of different heights read as a pair of wings, with carved, stepped massing that catches light and opens views to the city. The banded façades refer to Illyrian Cyclopean masonry, shared by the Balkans and Puglia, and abstract the logic of feathers in warm stone tones.",
+  "role": "I designed the floor plans and unit layouts, contributed to the Rhino model of the stepped massing and banded façade, developed the concept diagrams and façade details, and created the Enscape visualisations, refined with AI.",
   "facts": [
    [
     "Location",
-    "Golem, Kavajë, Albania"
+    "Qyteti Studenti, Tirana"
    ],
    [
     "Year",
@@ -355,7 +279,7 @@ window.PROJECTS = [
    ],
    [
     "Size",
-    "~42,000 m² on a 12,149 m² plot"
+    "~34,000 m² on a 4,587 m² plot"
    ],
    [
     "Role",
@@ -363,54 +287,46 @@ window.PROJECTS = [
    ]
   ],
   "hero": {
-   "src": "img/seastra/hero.webp",
-   "cap": "Terraced façade with planters"
+   "src": "img/faliraya/hero.webp",
+   "cap": "The two wings in the evening light"
   },
-  "dg": "img/seastra/concept-3.webp",
+  "dg": "img/faliraya/concept-4.webp",
   "sections": [
    {
-    "title": "Concept: from plot to sculptural massing",
+    "title": "Concept: six steps from plot to façade",
     "imgs": [
      {
-      "src": "img/seastra/concept-1.webp",
-      "cap": "Massing step 1"
+      "src": "img/faliraya/concept-1.webp",
+      "cap": "Context analysis"
      },
      {
-      "src": "img/seastra/concept-2.webp",
-      "cap": "Massing step 2"
+      "src": "img/faliraya/concept-2.webp",
+      "cap": "Mass extrusion"
      },
      {
-      "src": "img/seastra/concept-3.webp",
-      "cap": "Massing step 3"
+      "src": "img/faliraya/concept-3.webp",
+      "cap": "Shaped by light and context"
      },
      {
-      "src": "img/seastra/concept-4.webp",
-      "cap": "Massing step 4"
+      "src": "img/faliraya/concept-4.webp",
+      "cap": "Stepped green terraces"
      },
      {
-      "src": "img/seastra/concept-5.webp",
-      "cap": "Massing step 5"
+      "src": "img/faliraya/concept-5.webp",
+      "cap": "Programme"
      },
      {
-      "src": "img/seastra/concept-6.webp",
-      "cap": "Massing step 6"
+      "src": "img/faliraya/concept-6.webp",
+      "cap": "Façade"
      }
     ]
    },
    {
-    "title": "Drawings from the Revit model",
+    "title": "Plan, section and levels",
     "imgs": [
      {
-      "src": "img/seastra/drawings-revit-1.webp",
-      "cap": "Ground floor plan"
-     },
-     {
-      "src": "img/seastra/drawings-revit-2.webp",
-      "cap": "Plan"
-     },
-     {
-      "src": "img/seastra/drawings-revit-3.webp",
-      "cap": "Elevation of the three buildings"
+      "src": "img/faliraya/plan-section-1.webp",
+      "cap": "Exploded levels with the unit mix, from level −1 to level 24"
      }
     ]
    },
@@ -418,12 +334,16 @@ window.PROJECTS = [
     "title": "Renders",
     "imgs": [
      {
-      "src": "img/seastra/renders-1.webp",
-      "cap": "Terrace massing study"
+      "src": "img/faliraya/renders-1.webp",
+      "cap": "The towers from the street"
      },
      {
-      "src": "img/seastra/renders-2.webp",
-      "cap": "Terrace massing study"
+      "src": "img/faliraya/renders-2.webp",
+      "cap": "Banded façade among the vegetation"
+     },
+     {
+      "src": "img/faliraya/renders-3.webp",
+      "cap": "Apartment interior with loggia"
      }
     ]
    }
@@ -466,7 +386,7 @@ window.PROJECTS = [
    "src": "img/karstia/hero.webp",
    "cap": "The tower from the street"
   },
-  "dg": "img/karstia/concept-1.webp",
+  "dg": "img/karstia/concept-4.webp",
   "sections": [
    {
     "title": "Concept: six steps from site to landscape",
@@ -519,174 +439,6 @@ window.PROJECTS = [
   "gallery": false
  },
  {
-  "slug": "iranmall",
-  "name": "IranMall Amphitheater",
-  "cat": "Professional",
-  "c": "#5c6670",
-  "place": "Iran Mall, Tehran",
-  "year": "2020",
-  "sub": "Steel structure, internship project",
-  "tags": [],
-  "text": "Iran Mall lies between Tehran and Karaj, next to Chitgar Lake, and in 2021 was the largest shopping mall in the world. Besides shopping, it holds an exhibition centre, sports facilities, a book garden and, still under construction, a concert hall and a hotel. I joined the project in October 2020 as a part-time intern, working with a team of architects and engineers on the steel structure of the amphitheater. A valuable part of the internship was working on site: observing the existing structure and the construction in progress made it much easier to draw accurate as-built details.",
-  "role": "I drew the construction details of the amphitheater in AutoCAD.",
-  "facts": [
-   [
-    "Location",
-    "Iran Mall, Tehran"
-   ],
-   [
-    "Year",
-    "2020"
-   ],
-   [
-    "Company",
-    "Alumgostar"
-   ],
-   [
-    "Role",
-    "Intern"
-   ]
-  ],
-  "hero": {
-   "src": "img/iranmall/hero.webp",
-   "cap": "The amphitheater structure"
-  },
-  "dg": "img/iranmall/structure-connection-1.webp",
-  "sections": [
-   {
-    "title": "Structure and connection details",
-    "imgs": [
-     {
-      "src": "img/iranmall/structure-connection-1.webp",
-      "cap": "Structure and connection details, drawn in AutoCAD"
-     }
-    ]
-   }
-  ],
-  "contain": false,
-  "gallery": false
- },
- {
-  "slug": "baran-villa",
-  "name": "Baran Villa Complex",
-  "cat": "Professional",
-  "c": "#4a6f8a",
-  "place": "Farashkola, Mazandaran",
-  "year": "2021",
-  "sub": "Built villas by the Caspian Sea",
-  "tags": [],
-  "text": "The Baran villa complex is in Farashkola, a small coastal town near Royan in Mazandaran, between the Caspian Sea to the north and the Royan Forest to the south. The 140-hectare site has room for 20 properties; construction started in 2020 and six villas have been built so far. The complex will also offer a playground, a sports club with volleyball, football and basketball pitches, a pool and gardening facilities. The villas come in three types, ordered by cost: Type I is the most economical and Type III the most luxurious. I started as a 3D modeller, making the renders and animations, and was then given the design of the villas.",
-  "role": "I designed the villas.",
-  "facts": [
-   [
-    "Location",
-    "Farashkola, Mazandaran"
-   ],
-   [
-    "Year",
-    "2021"
-   ],
-   [
-    "Site",
-    "140 ha, 20 properties"
-   ],
-   [
-    "Role",
-    "Junior architect"
-   ]
-  ],
-  "hero": {
-   "src": "img/baran-villa/hero.webp",
-   "cap": "Villa type I"
-  },
-  "dg": null,
-  "sections": [],
-  "contain": false,
-  "gallery": false
- },
- {
-  "slug": "daylight-slab-analyzer",
-  "name": "Daylight Slab Analyzer",
-  "cat": "Professional",
-  "c": "#9a4f15",
-  "place": "Online app",
-  "year": "2026",
-  "sub": "Computational design tool",
-  "tags": [
-   "Computational"
-  ],
-  "text": "An online app that reads a Rhino model and returns floor-by-floor daylight, sunlight and solar-radiation maps, so façades, openings and layouts can be adjusted on evidence rather than intuition.",
-  "role": "",
-  "facts": [
-   [
-    "Type",
-    "Online app (runs in the browser)"
-   ],
-   [
-    "Input",
-    "Rhino model"
-   ]
-  ],
-  "hero": {
-   "src": "img/daylight-slab-analyzer/hero.webp",
-   "cap": "One-page summary of the app"
-  },
-  "dg": null,
-  "sections": [],
-  "contain": true,
-  "gallery": false
- },
- {
-  "slug": "structural-weak-point-analyzer",
-  "name": "Structural Weak-Point Analyzer",
-  "cat": "Professional",
-  "c": "#9a4f15",
-  "place": "Online app",
-  "year": "2026",
-  "sub": "Computational design tool",
-  "tags": [
-   "Computational"
-  ],
-  "text": "An online app that reads an architectural Rhino model, checks the reinforced-concrete structure it implies against the Eurocodes, shows where it is weak and proposes an improved structure.",
-  "role": "",
-  "facts": [
-   [
-    "Type",
-    "Online app (runs in the browser)"
-   ],
-   [
-    "Input",
-    "Rhino model"
-   ]
-  ],
-  "hero": {
-   "src": "img/structural-weak-point-analyzer/hero.webp",
-   "cap": "One-page summary of the app"
-  },
-  "dg": null,
-  "sections": [],
-  "contain": true,
-  "gallery": false
- },
- {
-  "slug": "innesto",
-  "name": "Innesto",
-  "cat": "Master",
-  "c": "#4e7a45",
-  "place": "Ispra",
-  "year": "2025–26",
-  "sub": "Architecture as an ecotone · thesis",
-  "tags": [
-   "Landscape"
-  ],
-  "url": "innesto.html",
-  "hero": {
-   "src": "img/innesto/render-dusk.webp",
-   "cap": ""
-  },
-  "dg": "img/innesto/site-diagram.webp"
- },
- {
   "slug": "porta-verde",
   "name": "Porta Verde",
   "cat": "Master",
@@ -721,7 +473,7 @@ window.PROJECTS = [
    "src": "img/porta-verde/hero.webp",
    "cap": "The glass and timber building from the street"
   },
-  "dg": "img/porta-verde/form-finding-8.webp",
+  "dg": "img/porta-verde/form-finding-5.webp",
   "sections": [
    {
     "title": "Form finding in seven steps",
@@ -892,7 +644,7 @@ window.PROJECTS = [
    "src": "img/koi-no-michi/hero.webp",
    "cap": "The pavilion: a koi path in timber"
   },
-  "dg": "img/koi-no-michi/parametric-logic-1.webp",
+  "dg": "img/koi-no-michi/model-acoustic-2.webp",
   "sections": [
    {
     "title": "Parametric logic: cells, seats and structure",
@@ -949,60 +701,162 @@ window.PROJECTS = [
   "gallery": false
  },
  {
-  "slug": "homemorph",
-  "name": "HomeMorph",
-  "cat": "Master",
-  "c": "#9c3f78",
-  "place": "Virtual world",
-  "year": "2024–25",
-  "sub": "Interactive VR apartment",
+  "slug": "daylight-slab-analyzer",
+  "name": "Daylight Slab Analyzer",
+  "cat": "Professional",
+  "c": "#9a4f15",
+  "place": "Online app",
+  "year": "2026",
+  "sub": "Computational design tool",
   "tags": [
    "Computational"
   ],
-  "text": "HomeMorph uses virtual reality to test an interactive apartment prototype. In a realistic virtual environment, users grab and move furniture with hand gestures or controllers, change wall materials in real time from floating colour and texture palettes, and move through the rooms by teleporting, which keeps navigation comfortable. A scene management panel switches between saved furniture layouts and wall finishes, and world-space buttons make the controls intuitive. The project ran from a Revit model to a Unity application with Meta XR, organised from the start with a Gantt chart that divided the tasks and kept the team on schedule.",
-  "role": "I built the apartment model for the VR application and made the diagrams and the presentation.",
+  "text": "An online app that reads a Rhino model and returns floor-by-floor daylight, sunlight and solar-radiation maps, so façades, openings and layouts can be adjusted on evidence rather than intuition.",
+  "role": "",
   "facts": [
    [
-    "Location",
-    "Virtual world"
+    "Type",
+    "Online app (runs in the browser)"
    ],
    [
-    "Year",
-    "2024–25"
-   ],
-   [
-    "Program",
-    "VR/AR for Engineering Design"
-   ],
-   [
-    "Tools",
-    "Revit · Unity · Meta XR"
+    "Input",
+    "Rhino model"
    ]
   ],
   "hero": {
-   "src": "img/homemorph/hero.webp",
-   "cap": "Moving furniture with hand gestures in VR"
+   "src": "img/daylight-slab-analyzer/hero.webp",
+   "cap": "One-page summary of the app"
   },
-  "dg": "img/homemorph/revit-model-1.webp",
+  "dg": "img/daylight-slab-analyzer/diagram.webp",
+  "sections": [],
+  "contain": true,
+  "gallery": false
+ },
+ {
+  "slug": "structural-weak-point-analyzer",
+  "name": "Structural Weak-Point Analyzer",
+  "cat": "Professional",
+  "c": "#9a4f15",
+  "place": "Online app",
+  "year": "2026",
+  "sub": "Computational design tool",
+  "tags": [
+   "Computational"
+  ],
+  "text": "An online app that reads an architectural Rhino model, checks the reinforced-concrete structure it implies against the Eurocodes, shows where it is weak and proposes an improved structure.",
+  "role": "",
+  "facts": [
+   [
+    "Type",
+    "Online app (runs in the browser)"
+   ],
+   [
+    "Input",
+    "Rhino model"
+   ]
+  ],
+  "hero": {
+   "src": "img/structural-weak-point-analyzer/hero.webp",
+   "cap": "One-page summary of the app"
+  },
+  "dg": "img/structural-weak-point-analyzer/diagram.webp",
+  "sections": [],
+  "contain": true,
+  "gallery": false
+ },
+ {
+  "slug": "maison-macaya",
+  "name": "Maison Macaya",
+  "cat": "Professional",
+  "c": "#b5562a",
+  "place": "Paris",
+  "year": "2025–26",
+  "sub": "Extension and vertical expansion",
+  "tags": [
+   "Computational"
+  ],
+  "text": "The project extends and partly raises a single-family house on rue des Belles Vues in Paris. The existing house is attached to a taller building on one side, while its garage meets a low construction on the other. A continuous folded roof recomposes these different heights, rising from the low garage side towards the taller neighbour and staying within the 9 m ridge and 6 m eaves limits of the local PLUi. The new rear extension is wrapped in a perforated Corten steel mesh, a “filter pavilion” that gives the house a new, light façade while the floors and roof are built in cross-laminated timber.",
+  "role": "I built the complete 3D model and prepared the PCMI permit set. In Rhino and Grasshopper I developed the parametric workflows for the folded roof and the Corten façade, plus the analytical diagrams and PLUi zoning graphics.",
+  "facts": [
+   [
+    "Location",
+    "Paris, France"
+   ],
+   [
+    "Year",
+    "2025–26"
+   ],
+   [
+    "Type",
+    "Single-family house"
+   ],
+   [
+    "Role",
+    "Architectural team member"
+   ]
+  ],
+  "hero": {
+   "src": "img/maison-macaya/hero.webp",
+   "cap": "North façade with the perforated Corten filter pavilion"
+  },
+  "dg": "img/maison-macaya/context-volume-1.webp",
   "sections": [
    {
-    "title": "From Revit model to XR interaction",
+    "title": "Context and volume",
     "imgs": [
      {
-      "src": "img/homemorph/revit-model-1.webp",
-      "cap": "The apartment modelled in Revit"
+      "src": "img/maison-macaya/context-volume-1.webp",
+      "cap": "Volume studies: the sloped roof recomposes the heights of the neighbours"
      },
      {
-      "src": "img/homemorph/revit-model-2.webp",
-      "cap": "From FBX model to XR interface"
+      "src": "img/maison-macaya/context-volume-2.webp",
+      "cap": "The existing house from the garden"
      },
      {
-      "src": "img/homemorph/revit-model-3.webp",
-      "cap": "Scene set-up and scripts in Unity"
+      "src": "img/maison-macaya/context-volume-3.webp",
+      "cap": "Rue des Belles Vues"
      },
      {
-      "src": "img/homemorph/revit-model-4.webp",
-      "cap": "Testing the interaction"
+      "src": "img/maison-macaya/context-volume-4.webp",
+      "cap": "Neighbouring buildings along the street"
+     },
+     {
+      "src": "img/maison-macaya/context-volume-5.webp",
+      "cap": "Urban insertion and height analysis for the PLUi"
+     }
+    ]
+   },
+   {
+    "title": "Permit drawings",
+    "imgs": [
+     {
+      "src": "img/maison-macaya/permit-drawings-1.webp",
+      "cap": "PCMI permit set: plans and elevations"
+     },
+     {
+      "src": "img/maison-macaya/permit-drawings-2.webp",
+      "cap": "PCMI permit set: section"
+     },
+     {
+      "src": "img/maison-macaya/permit-drawings-3.webp",
+      "cap": "Detail of the perforated Corten panels"
+     }
+    ]
+   },
+   {
+    "title": "Interiors",
+    "imgs": [
+     {
+      "src": "img/maison-macaya/interiors-1.webp",
+      "cap": "Bedroom behind the perforated Corten screen"
+     },
+     {
+      "src": "img/maison-macaya/interiors-2.webp",
+      "cap": "Living and dining space under the folded roof"
+     },
+     {
+      "src": "img/maison-macaya/interiors-3.webp",
+      "cap": "Kitchen and library wall"
      }
     ]
    }
@@ -1045,7 +899,7 @@ window.PROJECTS = [
    "src": "img/nodo-bovisa/hero.webp",
    "cap": "Masterplan of the Nodo Bovisa extension"
   },
-  "dg": "img/nodo-bovisa/imm-site-6.webp",
+  "dg": "img/nodo-bovisa/design-ordering-5.webp",
   "sections": [
    {
     "title": "IMM site analysis",
@@ -1165,7 +1019,7 @@ window.PROJECTS = [
    "src": "img/green-oasis/hero.webp",
    "cap": "The renovated building and its new square"
   },
-  "dg": "img/green-oasis/strategies-masterplan-2.webp",
+  "dg": "img/green-oasis/building-renovation-2.webp",
   "sections": [
    {
     "title": "Strategies and masterplan",
@@ -1226,6 +1080,154 @@ window.PROJECTS = [
   "gallery": false
  },
  {
+  "slug": "homemorph",
+  "name": "HomeMorph",
+  "cat": "Master",
+  "c": "#9c3f78",
+  "place": "Virtual world",
+  "year": "2024–25",
+  "sub": "Interactive VR apartment",
+  "tags": [
+   "Computational"
+  ],
+  "text": "HomeMorph uses virtual reality to test an interactive apartment prototype. In a realistic virtual environment, users grab and move furniture with hand gestures or controllers, change wall materials in real time from floating colour and texture palettes, and move through the rooms by teleporting, which keeps navigation comfortable. A scene management panel switches between saved furniture layouts and wall finishes, and world-space buttons make the controls intuitive. The project ran from a Revit model to a Unity application with Meta XR, organised from the start with a Gantt chart that divided the tasks and kept the team on schedule.",
+  "role": "I built the apartment model for the VR application and made the diagrams and the presentation.",
+  "facts": [
+   [
+    "Location",
+    "Virtual world"
+   ],
+   [
+    "Year",
+    "2024–25"
+   ],
+   [
+    "Program",
+    "VR/AR for Engineering Design"
+   ],
+   [
+    "Tools",
+    "Revit · Unity · Meta XR"
+   ]
+  ],
+  "hero": {
+   "src": "img/homemorph/hero.webp",
+   "cap": "Moving furniture with hand gestures in VR"
+  },
+  "dg": "img/homemorph/revit-model-1.webp",
+  "sections": [
+   {
+    "title": "From Revit model to XR interaction",
+    "imgs": [
+     {
+      "src": "img/homemorph/revit-model-1.webp",
+      "cap": "The apartment modelled in Revit"
+     },
+     {
+      "src": "img/homemorph/revit-model-2.webp",
+      "cap": "From FBX model to XR interface"
+     },
+     {
+      "src": "img/homemorph/revit-model-3.webp",
+      "cap": "Scene set-up and scripts in Unity"
+     },
+     {
+      "src": "img/homemorph/revit-model-4.webp",
+      "cap": "Testing the interaction"
+     }
+    ]
+   }
+  ],
+  "contain": false,
+  "gallery": false
+ },
+ {
+  "slug": "iranmall",
+  "name": "IranMall Amphitheater",
+  "cat": "Professional",
+  "c": "#5c6670",
+  "place": "Iran Mall, Tehran",
+  "year": "2020",
+  "sub": "Steel structure, internship project",
+  "tags": [],
+  "text": "Iran Mall lies between Tehran and Karaj, next to Chitgar Lake, and in 2021 was the largest shopping mall in the world. Besides shopping, it holds an exhibition centre, sports facilities, a book garden and, still under construction, a concert hall and a hotel. I joined the project in October 2020 as a part-time intern, working with a team of architects and engineers on the steel structure of the amphitheater. A valuable part of the internship was working on site: observing the existing structure and the construction in progress made it much easier to draw accurate as-built details.",
+  "role": "I drew the construction details of the amphitheater in AutoCAD.",
+  "facts": [
+   [
+    "Location",
+    "Iran Mall, Tehran"
+   ],
+   [
+    "Year",
+    "2020"
+   ],
+   [
+    "Company",
+    "Alumgostar"
+   ],
+   [
+    "Role",
+    "Intern"
+   ]
+  ],
+  "hero": {
+   "src": "img/iranmall/hero.webp",
+   "cap": "The amphitheater structure"
+  },
+  "dg": "img/iranmall/structure-connection-1.webp",
+  "sections": [
+   {
+    "title": "Structure and connection details",
+    "imgs": [
+     {
+      "src": "img/iranmall/structure-connection-1.webp",
+      "cap": "Structure and connection details, drawn in AutoCAD"
+     }
+    ]
+   }
+  ],
+  "contain": false,
+  "gallery": false
+ },
+ {
+  "slug": "baran-villa",
+  "name": "Baran Villa Complex",
+  "cat": "Professional",
+  "c": "#4a6f8a",
+  "place": "Farashkola, Mazandaran",
+  "year": "2021",
+  "sub": "Built villas by the Caspian Sea",
+  "tags": [],
+  "text": "The Baran villa complex is in Farashkola, a small coastal town near Royan in Mazandaran, between the Caspian Sea to the north and the Royan Forest to the south. The 140-hectare site has room for 20 properties; construction started in 2020 and six villas have been built so far. The complex will also offer a playground, a sports club with volleyball, football and basketball pitches, a pool and gardening facilities. The villas come in three types, ordered by cost: Type I is the most economical and Type III the most luxurious. I started as a 3D modeller, making the renders and animations, and was then given the design of the villas.",
+  "role": "I designed the villas.",
+  "facts": [
+   [
+    "Location",
+    "Farashkola, Mazandaran"
+   ],
+   [
+    "Year",
+    "2021"
+   ],
+   [
+    "Site",
+    "140 ha, 20 properties"
+   ],
+   [
+    "Role",
+    "Junior architect"
+   ]
+  ],
+  "hero": {
+   "src": "img/baran-villa/hero.webp",
+   "cap": "Villa type I"
+  },
+  "dg": null,
+  "sections": [],
+  "contain": false,
+  "gallery": false
+ },
+ {
   "slug": "vanak-center",
   "name": "Vanak Center",
   "cat": "Bachelor",
@@ -1258,7 +1260,7 @@ window.PROJECTS = [
    "src": "img/vanak-center/hero.webp",
    "cap": "The tower and its base from the square"
   },
-  "dg": "img/vanak-center/site-programme-1.webp",
+  "dg": "img/vanak-center/site-programme-4.webp",
   "sections": [
    {
     "title": "Site, programme and massing",
@@ -1356,7 +1358,7 @@ window.PROJECTS = [
    "src": "img/hovering-complex/hero.webp",
    "cap": "The terraced complex from the street"
   },
-  "dg": "img/hovering-complex/unit-types-3.webp",
+  "dg": "img/hovering-complex/site-concept-1.webp",
   "sections": [
    {
     "title": "Site and concept",
@@ -1458,7 +1460,7 @@ window.PROJECTS = [
    "src": "img/petit-apartment/hero.webp",
    "cap": "Street façade"
   },
-  "dg": "img/petit-apartment/unit-types-1.webp",
+  "dg": "img/petit-apartment/site-analysis-1.webp",
   "sections": [
    {
     "title": "Site and analysis",
@@ -1523,7 +1525,7 @@ window.PROJECTS = [
    "src": "img/sketches-models/hero.webp",
    "cap": "Physical model"
   },
-  "dg": null,
+  "dg": "img/sketches-models/daily-sketches-1.webp",
   "sections": [
    {
     "title": "Daily sketches",
@@ -1640,7 +1642,7 @@ window.PROJECTS = [
    "src": "img/photography/hero.webp",
    "cap": "Muqarnas dome"
   },
-  "dg": null,
+  "dg": "img/photography/gallery-2.webp",
   "sections": [
    {
     "title": "",
