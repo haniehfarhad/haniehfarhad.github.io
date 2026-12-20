@@ -44,24 +44,24 @@ window.PROJECTS = [
   "name": "Seastra",
   "cat": "Professional",
   "c": "#1a7a7a",
-  "place": "Golem, Albania",
+  "place": "Albania",
   "year": "2025–26",
   "sub": "Aparthotel by the Adriatic",
   "tags": [],
-  "text": "Seastra is an aparthotel on the Adriatic coast at Golem, near Kavajë in Albania: about 42,000 m² on a 12,149 m² plot, organised in four buildings of up to 13 floors. Instead of one large block, the programme is broken into sculptural volumes whose stepped, softened forms take after the weathered rocks along the shore. Deep terraces shade the apartments and turn them towards the sea, stone-like façade modules give the buildings a natural texture, and built-in planters let vegetation grow along every edge. Between the buildings, pools and gardens form a shared courtyard.",
+  "text": "Seastra is an aparthotel on the Adriatic coast of Albania. Instead of one large block, the programme is broken into several sculptural volumes whose stepped, softened forms take after the weathered rocks along the shore. Deep terraces shade the apartments and turn them towards the sea, stone-like façade modules give the buildings a natural texture, and built-in planters let vegetation grow along every edge. Between the buildings, pools and gardens form a shared courtyard.",
   "role": "I joined after the concept stage and worked on the Rhino and Revit models, the renders and visuals, and the façade mock-up pavilion: a full-scale test of the stone-textured 3D panels, glazing and built-in planters.",
   "facts": [
    [
     "Location",
-    "Golem, Kavajë, Albania"
+    "Adriatic coast, Albania"
    ],
    [
     "Year",
     "2025–26"
    ],
    [
-    "Size",
-    "~42,000 m² on a 12,149 m² plot"
+    "Type",
+    "Aparthotel"
    ],
    [
     "Role",
@@ -142,26 +142,26 @@ window.PROJECTS = [
   "name": "Centaurea",
   "cat": "Professional",
   "c": "#7a5ba6",
-  "place": "Lake Liqeni i Thatë, Tirana",
+  "place": "Tirana",
   "year": "2025–26",
   "sub": "Biophilic residential development",
   "tags": [
    "Landscape"
   ],
-  "text": "Centaurea is a biophilic residential development on the southern slopes near Lake Liqeni i Thatë in Tirana, with about 60,000 m² of homes on a 30,000 m² site. The buildings follow the slope so that every apartment faces south, towards the sun, the hills and the lake. The masterplan takes its geometry from the local Centaurea flower: buildings and stone paths follow Fibonacci spirals that meet in a central landscaped square with a community hub. The curved buildings combine textured plaster, wooden louvres and glazing, with generous balconies and greenery cascading from the terraces, while circulation and gardens on the north side keep the units private.",
+  "text": "Centaurea is a biophilic residential development on a sloping site by a lake in Tirana. The buildings follow the slope so that every apartment faces south, towards the sun, the hills and the lake. The masterplan takes its geometry from the local Centaurea flower: buildings and stone paths follow Fibonacci spirals that meet in a central landscaped square with a community hub. The curved buildings combine textured plaster, wooden louvres and glazing, with generous balconies and greenery cascading from the terraces, while circulation and gardens on the north side keep the units private.",
   "role": "I designed the floor plans, contributed to the Rhino model on the sloping terrain, developed the diagrams of the radial, Fibonacci-based masterplan and orientation, drew façade and balcony details, and created the Enscape visualisations.",
   "facts": [
    [
     "Location",
-    "Lake Liqeni i Thatë, Tirana"
+    "Tirana, Albania"
    ],
    [
     "Year",
     "2025–26"
    ],
    [
-    "Site / GFA",
-    "~30,000 m² / ~60,000 m²"
+    "Type",
+    "Residential development"
    ],
    [
     "Role",
@@ -262,24 +262,24 @@ window.PROJECTS = [
   "name": "Faliraya",
   "cat": "Professional",
   "c": "#a0651e",
-  "place": "Qyteti Studenti, Tirana",
+  "place": "Tirana",
   "year": "2025–26",
   "sub": "Residential complex",
   "tags": [],
-  "text": "Faliraya is a residential complex of about 34,000 m² on a 4,587 m² plot in the Qyteti Studenti district of Tirana. The brief asked for two buildings with a mix of one-, two- and three-bedroom flats, shops and a supermarket at street level, and two underground parking floors. The concept comes from the skifter, a bird of precise, directional flight: the two volumes of different heights read as a pair of wings, with carved, stepped massing that catches light and opens views to the city. The banded façades refer to Illyrian Cyclopean masonry, shared by the Balkans and Puglia, and abstract the logic of feathers in warm stone tones.",
+  "text": "Faliraya is a residential complex of two buildings in Tirana, with apartments above shops at street level. The concept comes from the skifter, a bird of precise, directional flight: the two volumes of different heights read as a pair of wings, with carved, stepped massing that catches light and opens views to the city. The banded façades refer to Illyrian Cyclopean masonry, shared by the Balkans and Puglia, and abstract the logic of feathers in warm stone tones.",
   "role": "I designed the floor plans and unit layouts, contributed to the Rhino model of the stepped massing and banded façade, developed the concept diagrams and façade details, and created the Enscape visualisations, refined with AI.",
   "facts": [
    [
     "Location",
-    "Qyteti Studenti, Tirana"
+    "Tirana, Albania"
    ],
    [
     "Year",
     "2025–26"
    ],
    [
-    "Size",
-    "~34,000 m² on a 4,587 m² plot"
+    "Type",
+    "Residential complex"
    ],
    [
     "Role",
@@ -326,7 +326,7 @@ window.PROJECTS = [
     "imgs": [
      {
       "src": "img/faliraya/plan-section-1.webp",
-      "cap": "Exploded levels with the unit mix, from level −1 to level 24"
+      "cap": "Exploded levels with the unit mix"
      }
     ]
    },
@@ -362,7 +362,7 @@ window.PROJECTS = [
   "tags": [
    "Computational"
   ],
-  "text": "Karstia is a residential tower of about 6,240 m² on a compact plot of around 1,600 m² in Tirana, with shops at ground level, one- and two-bedroom apartments above and up to three underground parking floors. The concept comes from the karst landscape of Mount Dajti, where water has carved fractures, grooves and cavities into the limestone. The design does not copy this terrain but abstracts it: the tower is a composition of elongated limestone elements of different heights and depths, balancing solid surfaces, recessed glazing and planted cavities, from which Mediterranean vegetation grows like plants in natural rock.",
+  "text": "Karstia is a residential tower on a compact plot in Tirana, with shops at ground level and apartments above. The concept comes from the karst landscape of Mount Dajti, where water has carved fractures, grooves and cavities into the limestone. The design does not copy this terrain but abstracts it: the tower is a composition of elongated limestone elements of different heights and depths, balancing solid surfaces, recessed glazing and planted cavities, from which Mediterranean vegetation grows like plants in natural rock.",
   "role": "I developed the concept diagrams and tested the design with the daylight and structural analysis apps I built.",
   "facts": [
    [
@@ -374,8 +374,8 @@ window.PROJECTS = [
     "2025–26"
    ],
    [
-    "Size",
-    "~6,240 m² on a ~1,600 m² plot"
+    "Type",
+    "Residential tower"
    ],
    [
     "Role",
@@ -775,8 +775,8 @@ window.PROJECTS = [
   "tags": [
    "Computational"
   ],
-  "text": "The project extends and partly raises a single-family house on rue des Belles Vues in Paris. The existing house is attached to a taller building on one side, while its garage meets a low construction on the other. A continuous folded roof recomposes these different heights, rising from the low garage side towards the taller neighbour and staying within the 9 m ridge and 6 m eaves limits of the local PLUi. The new rear extension is wrapped in a perforated Corten steel mesh, a “filter pavilion” that gives the house a new, light façade while the floors and roof are built in cross-laminated timber.",
-  "role": "I built the complete 3D model and prepared the PCMI permit set. In Rhino and Grasshopper I developed the parametric workflows for the folded roof and the Corten façade, plus the analytical diagrams and PLUi zoning graphics.",
+  "text": "The project extends and partly raises a single-family house in Paris. The existing house is attached to a taller building on one side, while its garage meets a low construction on the other. A continuous folded roof recomposes these different heights, rising from the low garage side towards the taller neighbour and staying within the local height limits. The new rear extension is wrapped in a perforated Corten steel mesh, a “filter pavilion” that gives the house a new, light façade while the floors and roof are built in cross-laminated timber.",
+  "role": "I built the complete 3D model and prepared the permit drawings. In Rhino and Grasshopper I developed the parametric workflows for the folded roof and the Corten façade, plus the analytical diagrams and zoning graphics.",
   "facts": [
    [
     "Location",
@@ -809,34 +809,14 @@ window.PROJECTS = [
       "cap": "Volume studies: the sloped roof recomposes the heights of the neighbours"
      },
      {
-      "src": "img/maison-macaya/context-volume-2.webp",
-      "cap": "The existing house from the garden"
-     },
-     {
-      "src": "img/maison-macaya/context-volume-3.webp",
-      "cap": "Rue des Belles Vues"
-     },
-     {
-      "src": "img/maison-macaya/context-volume-4.webp",
-      "cap": "Neighbouring buildings along the street"
-     },
-     {
       "src": "img/maison-macaya/context-volume-5.webp",
-      "cap": "Urban insertion and height analysis for the PLUi"
+      "cap": "Urban insertion and height analysis"
      }
     ]
    },
    {
-    "title": "Permit drawings",
+    "title": "Façade detail",
     "imgs": [
-     {
-      "src": "img/maison-macaya/permit-drawings-1.webp",
-      "cap": "PCMI permit set: plans and elevations"
-     },
-     {
-      "src": "img/maison-macaya/permit-drawings-2.webp",
-      "cap": "PCMI permit set: section"
-     },
      {
       "src": "img/maison-macaya/permit-drawings-3.webp",
       "cap": "Detail of the perforated Corten panels"
