@@ -4,66 +4,176 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Innesto · Hanieh Farhad</title>
-<meta name="claude:search" content="Project page for Innesto, a master thesis that turns a former petrol station in Ispra on Lake Maggiore into a nature and community centre. A generative grid header in the project's green, renders, context maps, water, wind and biodiversity diagrams, a summer and winter section toggle and a scrolling gallery of landscape devices, with a full-screen image viewer.">
+<meta name="claude:search" content="Project page for Innesto, a master thesis that turns a former petrol station in Ispra on Lake Maggiore into a nature and community centre. A full-screen hero that turns from dusk to night as you scroll, a scroll story through the context maps, the urban strategy, water, wind and biodiversity systems, a summer and winter section slider, and a pinned gallery of landscape devices, with a zoomable image viewer.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <style>
-:root{--acc:#4e7a45}
-.head{position:relative;overflow:hidden;background:var(--acc);color:#fff;cursor:crosshair}
-.head canvas.field{color:#fff}
-.head .band{position:relative;pointer-events:none;padding-top:clamp(56px,10vw,140px)}
-.head h1{font-size:clamp(52px,10vw,132px)}
-.head .meta{display:flex;flex-wrap:wrap;gap:8px 32px;margin-top:20px;font-size:17px}
-.head .meta span{opacity:.8}
-.hero-img{cursor:zoom-in;width:100%;max-height:86vh;object-fit:cover}
-.intro .wrap{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:clamp(24px,5vw,72px)}
-@media(max-width:800px){.intro .wrap{grid-template-columns:minmax(0,1fr)}}
-.intro .lead{font-size:clamp(19px,1.8vw,22px);line-height:1.5}
-.facts{display:grid;gap:14px;align-content:start}
-.facts div{border-top:2px solid var(--acc);padding-top:10px}
-.facts i{display:block;font-style:normal;color:var(--mute);font-size:14px}
-.sec{border-top:1px solid var(--line)}
-.sec .n{color:var(--acc);font-weight:500;margin-bottom:8px}
+:root{--acc:#4e7a45;--deep:#1f2e1c}
+nav.top{position:fixed;left:0;right:0;transition:background .3s,border-color .3s,color .3s}
+body.over nav.top{background:transparent;border-color:transparent;backdrop-filter:none;color:#fff}
+body.over nav.top .links a{color:rgba(255,255,255,.8)}
 figure{margin:0}
-figure img{cursor:zoom-in;border-radius:3px;background:#fff;width:100%}
+.zoom{cursor:zoom-in}
+
+/* hero: dusk to night */
+.hero{height:190vh;position:relative;background:#0c0f0b}
+.hero .pin{position:sticky;top:0;height:100svh;overflow:hidden;color:#fff}
+.hero .pin img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(calc(1.08 - var(--p,0)*.08))}
+.hero #night{opacity:var(--p,0)}
+.hero .pin::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35),transparent 30%,transparent 50%,rgba(0,0,0,.65))}
+.hero canvas.field{z-index:1;color:#fff;opacity:.55}
+.hero .txt{position:absolute;z-index:2;left:max(5vw,16px);right:max(5vw,16px);bottom:clamp(28px,6vh,72px);pointer-events:none}
+.hero h1{font-size:clamp(64px,15vw,220px);letter-spacing:-.02em;line-height:.9}
+.hero .meta{display:flex;flex-wrap:wrap;gap:6px 32px;margin-top:18px;font-size:clamp(15px,1.4vw,18px)}
+.hero .meta span{opacity:.7;margin-right:6px}
+.hero .tod{position:absolute;z-index:2;right:max(5vw,16px);top:84px;font-size:14px;letter-spacing:.08em;text-transform:uppercase;display:flex;gap:10px;align-items:center}
+.hero .tod i{display:block;width:80px;height:2px;background:rgba(255,255,255,.3);position:relative}
+.hero .tod i::after{content:"";position:absolute;inset:0;background:#fff;transform-origin:left;transform:scaleX(var(--p,0))}
+.hero .cue{position:absolute;z-index:2;left:50%;bottom:18px;translate:-50% 0;font-size:13px;opacity:calc(1 - var(--p,0)*3);letter-spacing:.1em;text-transform:uppercase}
+
+/* intro */
+.intro{background:var(--acc);color:#fff}
+.intro .wrap{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(28px,6vw,96px)}
+@media(max-width:800px){.intro .wrap{grid-template-columns:minmax(0,1fr)}}
+.intro .lead{font-size:clamp(24px,2.6vw,36px);line-height:1.25;font-weight:400;max-width:none}
+.intro p{color:rgba(255,255,255,.88)}
+.facts{display:grid;gap:18px;align-content:start}
+.facts div{border-top:1px solid rgba(255,255,255,.4);padding-top:10px}
+.facts i{display:block;font-style:normal;opacity:.7;font-size:14px}
+
+/* section labels and side index */
+.lbl{display:flex;align-items:baseline;gap:14px;color:var(--acc);font-weight:500;margin-bottom:10px}
+.lbl b{font-size:14px;letter-spacing:.08em;text-transform:uppercase}
+.side{position:fixed;z-index:15;right:18px;top:50%;translate:0 -50%;display:grid;gap:14px;opacity:0;transition:opacity .3s;pointer-events:none}
+body.inbody .side{opacity:1;pointer-events:auto}
+.side a{display:flex;align-items:center;justify-content:flex-end;gap:10px;text-decoration:none;font-size:13px;color:var(--mute);min-height:24px}
+.side a span{opacity:0;transition:opacity .2s;background:var(--bg);padding:0 6px;border-radius:4px}
+.side a:hover span,.side a:focus-visible span{opacity:1}
+.side a::after{content:"";width:10px;height:10px;border-radius:50%;border:1.5px solid currentColor}
+.side a.on{color:var(--acc)}.side a.on::after{background:var(--acc);border-color:var(--acc)}
+@media(max-width:900px){.side{display:none}}
+
+/* scroll story */
+.story{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:start}
+.story .stage{position:sticky;top:86px;height:calc(100svh - 120px);display:grid;place-items:center}
+.story .stage .frame{position:relative;width:100%;aspect-ratio:1800/1273;max-height:100%;border-radius:4px;overflow:hidden;background:var(--soft)}
+.story .stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .7s,transform .9s;transform:scale(1.03);pointer-events:none}
+.story .stage img.on{opacity:1;transform:none;pointer-events:auto}
+.story .count{position:absolute;left:14px;bottom:12px;z-index:2;font-size:13px;background:var(--bg);padding:2px 10px;border-radius:99px}
+.steps{padding-block:18vh 30vh}
+.step{min-height:62vh;display:flex;flex-direction:column;justify-content:center;opacity:.28;transition:opacity .4s}
+.step.on{opacity:1}
+.step .k{font-size:14px;color:var(--acc);font-weight:500;letter-spacing:.06em;text-transform:uppercase}
+.step h3{font-size:clamp(24px,2.4vw,32px);line-height:1.15;margin:6px 0 10px}
+.step .m{display:none}
+@media(max-width:800px){
+ .story{grid-template-columns:minmax(0,1fr)}
+ .story .stage{display:none}
+ .steps{padding:0}
+ .step{min-height:0;opacity:1;margin-bottom:40px}
+ .step .m{display:block;margin-bottom:14px;border-radius:4px}
+}
+
+/* strategy */
+.strategy{background:var(--soft)}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 24px}
+.pills span{border:1px solid var(--acc);color:var(--acc);border-radius:99px;padding:6px 14px;font-size:15px}
+.wide img{width:100%;border-radius:4px}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2vw,24px);margin-top:clamp(14px,2vw,24px)}
+@media(max-width:800px){.g2{grid-template-columns:minmax(0,1fr)}}
 figcaption{font-size:14px;color:var(--mute);padding-top:8px}
-.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2vw,24px)}
-.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.5vw,18px)}
-.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,24px)}
-@media(max-width:800px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.g3,.g2{grid-template-columns:minmax(0,1fr)}}
-.stack{display:grid;gap:clamp(14px,2vw,24px);margin-top:24px}
-.toggle{display:flex;gap:8px;margin:0 0 14px}
-.season{position:relative}
-.season img{transition:opacity .5s}
-.season img+img{position:absolute;inset:0;opacity:0}
-.season.w img:first-child{opacity:0}.season.w img+img{opacity:1}
-.rail{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px}
-.rail figure{flex:0 0 min(78%,620px);scroll-snap-align:start}
-.railnav{display:flex;gap:8px;justify-content:flex-end;margin-bottom:12px}
+.g2 img{border-radius:4px;background:#fff;width:100%}
+
+/* building: systems tabs */
+.building{background:var(--deep);color:#fff}
+.building .lbl{color:#b9d6a5}
+.sys{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(24px,4vw,56px);align-items:center;margin-top:28px}
+@media(max-width:800px){.sys{grid-template-columns:minmax(0,1fr)}}
+.tabs{display:grid;gap:8px}
+.tabs button{all:unset;cursor:pointer;display:block;padding:16px 18px;border-radius:6px;border:1px solid rgba(255,255,255,.18);font-size:clamp(20px,2vw,26px);font-weight:500;transition:background .25s}
+.tabs button small{display:block;font-size:15px;font-weight:400;opacity:.75;margin-top:2px}
+.tabs button[aria-selected=true]{background:#fff;color:var(--deep)}
+.tabs button:focus-visible{outline:3px solid #b9d6a5;outline-offset:2px}
+.sysimg{position:relative;aspect-ratio:1590/1125;background:#fff;border-radius:6px;overflow:hidden}
+.sysimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .5s;pointer-events:none}
+.sysimg img.on{opacity:1;pointer-events:auto}
+
+/* compare slider */
+.cmp{position:relative;border-radius:6px;overflow:hidden;user-select:none;background:#fff;--x:50%}
+.cmp img{width:100%;display:block;pointer-events:none}
+.cmp .top{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--x)) 0 0)}
+.cmp .bar{position:absolute;top:0;bottom:0;left:var(--x);width:2px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.25);translate:-1px 0;pointer-events:none}
+.cmp .knob{position:absolute;top:50%;left:var(--x);translate:-50% -50%;width:48px;height:48px;border-radius:50%;background:#fff;color:#111;display:grid;place-items:center;font-size:18px;box-shadow:0 2px 10px rgba(0,0,0,.3);pointer-events:none}
+.cmp .tag{position:absolute;top:12px;padding:3px 12px;border-radius:99px;background:rgba(0,0,0,.6);color:#fff;font-size:13px;letter-spacing:.06em;text-transform:uppercase;pointer-events:none}
+.cmp .tag.l{left:12px}.cmp .tag.r{right:12px}
+.cmp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.cmp:has(input:focus-visible){outline:3px solid #b9d6a5;outline-offset:3px}
+.cmpwrap{margin-top:clamp(40px,6vw,80px)}
+.cmpwrap h3{font-size:clamp(22px,2.2vw,28px)}
+
+/* landscape: pinned horizontal gallery */
+.hscroll{position:relative}
+.hscroll .pin{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
+.hscroll .head{padding:80px max(5vw,16px) 20px}
+.hscroll .track{display:flex;gap:24px;padding:0 max(5vw,16px);will-change:transform}
+.hscroll figure{flex:0 0 min(62vw,700px)}
+.hscroll figure img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:6px;max-height:56svh}
+.hscroll figcaption{font-size:16px;color:var(--ink)}
+.hscroll figcaption b{color:var(--acc);font-weight:500;margin-right:8px}
+.hscroll .bar2{height:2px;background:var(--line);margin:24px max(5vw,16px) 0;position:relative}
+.hscroll .bar2 i{position:absolute;inset:0;background:var(--acc);transform-origin:left;transform:scaleX(var(--h,0))}
+@media(max-width:800px),(prefers-reduced-motion:reduce){
+ .hscroll{height:auto!important}
+ .hscroll .pin{position:static;height:auto;padding-bottom:40px}
+ .hscroll .track{overflow-x:auto;scroll-snap-type:x mandatory;transform:none!important;padding-bottom:10px}
+ .hscroll figure{flex-basis:84vw;scroll-snap-align:start}
+ .hscroll .bar2{display:none}
+}
+
 .pn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--line)}.pn a{text-decoration:none;padding:clamp(24px,4vw,48px) max(5vw,16px);display:grid;gap:6px}.pn a+a{text-align:right;border-left:1px solid var(--line)}.pn b{font-weight:500;font-size:clamp(20px,2.6vw,32px)}.pn span{color:var(--mute);font-size:14px}
-.next a{text-decoration:none;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
-.next .big{font-size:clamp(26px,3.4vw,40px);font-weight:500}
+
+/* zoom viewer */
+#zv{position:fixed;inset:0;z-index:60;background:rgba(8,8,8,.95);display:none;overflow:hidden;touch-action:none}
+#zv.on{display:block}
+#zv img{position:absolute;left:50%;top:50%;max-width:92vw;max-height:84vh;transform-origin:center;cursor:grab;will-change:transform;transform:translate(-50%,-50%)}
+#zv img.drag{cursor:grabbing}
+#zv .bar{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px max(4vw,16px);color:#ddd;font-size:15px}
+#zv .ctl{display:flex;gap:8px}
+#zv button{font:inherit;min-width:44px;min-height:44px;border-radius:99px;border:1px solid rgba(255,255,255,.3);background:rgba(0,0,0,.4);color:#fff;cursor:pointer;padding:0 14px}
+#zv .x{position:absolute;top:14px;right:max(4vw,16px)}
+@media(prefers-reduced-motion:reduce){.hero{height:auto}.hero .pin{position:relative}}
 </style>
 </head>
-<body>
+<body class="over">
 <nav class="top"><a class="me" href="index.html">Hanieh Farhad</a><div class="links"><a href="index.html#work">Work</a><a href="index.html#about">About</a><a href="#contact">Contact</a></div></nav>
 
-<header class="head" id="head">
+<nav class="side" aria-label="Sections">
+<a href="#context"><span>Context</span></a>
+<a href="#strategy"><span>Strategy</span></a>
+<a href="#building"><span>Building</span></a>
+<a href="#landscape"><span>Landscape</span></a>
+</nav>
+
+<header class="hero" id="hero">
+<div class="pin">
+<img src="img/innesto/render-dusk.webp" alt="Innesto at dusk: the nature and community centre with its hexagonal canopy on the street front" width="1448" height="1086">
+<img id="night" src="img/innesto/render-night.webp" alt="The same street front at night" width="1448" height="1086">
 <canvas class="field" id="field"></canvas>
-<div class="band"><div class="wrap">
+<div class="tod" aria-hidden="true">Dusk <i></i> Night</div>
+<div class="txt">
 <div style="opacity:.85">Master thesis · Politecnico di Milano</div>
 <h1>Innesto</h1>
-<div class="meta"><div><span>Location</span> Ispra, Lake Maggiore</div><div><span>Year</span> 2025–26</div><div><span>Type</span> Urban and architectural regeneration</div></div>
-</div></div>
+<div class="meta"><div><span>Location</span>Ispra, Lake Maggiore</div><div><span>Year</span>2025–26</div><div><span>Type</span>Urban and architectural regeneration</div></div>
+</div>
+<div class="cue" aria-hidden="true">Scroll</div>
+</div>
 </header>
 
-<img class="hero-img zoom" src="img/innesto/render-dusk.webp" alt="Innesto at dusk: the nature and community centre with its hexagonal canopy on the street front" width="1448" height="1086">
-
-<section class="band intro"><div class="wrap">
+<section class="band intro" id="intro"><div class="wrap">
 <div>
-<p class="lead">INNESTO is an urban and architectural regeneration project for Ispra, a small town on the eastern shore of Lake Maggiore. It turns a former petrol station into a nature and community centre: a threshold between architecture, landscape, research and everyday life.</p>
-<p>The analysis showed fragmented habitats, infrastructural barriers, broken pedestrian routes and weak links between public spaces and local activities. Biodiversity and water-sensitive design drive the answer, supported by green corridors, rainwater management, productive landscapes and educational spaces, so that the building works as a regenerative system rather than an isolated object.</p>
+<p class="lead">A former petrol station in Ispra becomes a nature and community centre: a threshold between architecture, landscape, research and everyday life.</p>
+<p>INNESTO is an urban and architectural regeneration project for Ispra, a small town on the eastern shore of Lake Maggiore. The analysis showed fragmented habitats, infrastructural barriers, broken pedestrian routes and weak links between public spaces and local activities. Biodiversity and water-sensitive design drive the answer, supported by green corridors, rainwater management, productive landscapes and educational spaces, so that the building works as a regenerative system rather than an isolated object.</p>
 </div>
 <div class="facts">
 <div><i>My role</i>Concept and landscape design, the Rhino 3D model, diagrams, renders and the InDesign report</div>
@@ -72,58 +182,65 @@ figcaption{font-size:14px;color:var(--mute);padding-top:8px}
 </div>
 </div></section>
 
-<section class="band sec"><div class="wrap">
-<div class="n">Context</div>
+<section class="band" id="context"><div class="wrap">
+<div class="lbl"><b>01 · Context</b></div>
 <h2>Ispra sits between the lake and protected parks, but its landscape is fragmented</h2>
-<div class="g2" style="margin-top:24px">
-<figure><img class="zoom" src="img/innesto/context-map.webp" alt="Ispra between Lake Maggiore and the protected areas" loading="lazy"><figcaption>Ispra between Lake Maggiore and the protected areas</figcaption></figure>
-<figure><img class="zoom" src="img/innesto/urban-to-local.webp" alt="From urban to local scale" loading="lazy"><figcaption>From the urban to the local scale</figcaption></figure>
-</div>
-<div class="g4" style="margin-top:24px">
-<figure><img class="zoom" src="img/innesto/networks.webp" alt="Mobility networks map" loading="lazy"><figcaption>Networks</figcaption></figure>
-<figure><img class="zoom" src="img/innesto/uses.webp" alt="Types of uses map" loading="lazy"><figcaption>Types of uses</figcaption></figure>
-<figure><img class="zoom" src="img/innesto/green-voids.webp" alt="Green and open spaces map" loading="lazy"><figcaption>Green voids</figcaption></figure>
-<figure><img class="zoom" src="img/innesto/volumes.webp" alt="Built volumes map" loading="lazy"><figcaption>Built volumes</figcaption></figure>
+<div class="story">
+<div class="stage"><div class="frame" id="ctxFrame"><span class="count" id="ctxCount" aria-hidden="true">1 / 6</span></div></div>
+<div class="steps" id="ctxSteps"></div>
 </div>
 </div></section>
 
-<section class="band sec"><div class="wrap">
-<div class="n">Strategy</div>
+<section class="band strategy" id="strategy"><div class="wrap">
+<div class="lbl"><b>02 · Strategy</b></div>
 <h2>Green corridors and water stitch the town back together</h2>
-<div class="stack">
-<figure><img class="zoom" src="img/innesto/urban-strategy.webp" alt="Urban strategy: noise mitigation, ecological connection, water retention and slow mobility" loading="lazy"><figcaption>Urban strategy across Ispra</figcaption></figure>
+<div class="pills"><span>Noise mitigation</span><span>Ecological connection</span><span>Water retention</span><span>Slow mobility</span></div>
+<figure class="wide"><img class="zoom" src="img/innesto/urban-strategy.webp" alt="Urban strategy: noise mitigation, ecological connection, water retention and slow mobility" loading="lazy"><figcaption>Urban strategy across Ispra. Click any drawing to zoom in.</figcaption></figure>
 <div class="g2">
 <figure><img class="zoom" src="img/innesto/site-diagram.webp" alt="Site diagram of flows and spaces" loading="lazy"><figcaption>Site diagram</figcaption></figure>
 <figure><img class="zoom" src="img/innesto/landscape-section.webp" alt="Landscape section from the urban edge to the ecological core" loading="lazy"><figcaption>From the urban edge to the ecological core</figcaption></figure>
 </div>
-</div>
 </div></section>
 
-<section class="band sec"><div class="wrap">
-<div class="n">Building</div>
+<section class="band building" id="building"><div class="wrap">
+<div class="lbl"><b>03 · Building</b></div>
 <h2>The building works as a regenerative system</h2>
-<div class="g3" style="margin-top:24px">
-<figure><img class="zoom" src="img/innesto/water-strategy.webp" alt="Water strategy: collect, filter, infiltrate, retain, reuse" loading="lazy"><figcaption>Water: collect, filter, retain, reuse</figcaption></figure>
-<figure><img class="zoom" src="img/innesto/wind-strategy.webp" alt="Wind and ventilation strategy" loading="lazy"><figcaption>Wind and natural ventilation</figcaption></figure>
-<figure><img class="zoom" src="img/innesto/biodiversity.webp" alt="Biodiversity management" loading="lazy"><figcaption>Biodiversity management</figcaption></figure>
+<div class="sys">
+<div class="tabs" role="tablist" id="tabs">
+<button role="tab" aria-selected="true" data-i="0">Water<small>Collect, filter, infiltrate, retain, reuse</small></button>
+<button role="tab" aria-selected="false" data-i="1" tabindex="-1">Wind<small>Natural ventilation</small></button>
+<button role="tab" aria-selected="false" data-i="2" tabindex="-1">Biodiversity<small>Habitat management</small></button>
 </div>
-<div style="margin-top:36px">
-<div class="toggle" id="seasonBtns"><button class="chip on" data-s="s">Summer</button><button class="chip" data-s="w">Winter</button></div>
-<figure class="season" id="season"><img class="zoom" src="img/innesto/section-summer.webp" alt="Section with summer strategies" loading="lazy"><img class="zoom" src="img/innesto/section-winter.webp" alt="Section with winter strategies" loading="lazy"></figure>
-<figcaption>Sections C-C and D-D with passive and active strategies by season</figcaption>
+<div class="sysimg" id="sysimg">
+<img class="zoom on" src="img/innesto/water-strategy.webp" alt="Water strategy: collect, filter, infiltrate, retain, reuse" loading="lazy">
+<img class="zoom" src="img/innesto/wind-strategy.webp" alt="Wind and ventilation strategy" loading="lazy">
+<img class="zoom" src="img/innesto/biodiversity.webp" alt="Biodiversity management" loading="lazy">
 </div>
-<div class="g2" style="margin-top:36px">
-<figure><img class="zoom" src="img/innesto/render-dusk.webp" alt="Street view at dusk" loading="lazy"><figcaption>Street front at dusk</figcaption></figure>
-<figure><img class="zoom" src="img/innesto/render-night.webp" alt="Street view at night" loading="lazy"><figcaption>At night</figcaption></figure>
+</div>
+
+<div class="cmpwrap">
+<h3>Summer and winter, in one section</h3>
+<p style="opacity:.8">Drag across the drawing to compare the passive and active strategies of each season.</p>
+<div class="cmp" id="cmpSeason">
+<img src="img/innesto/section-winter.webp" alt="Sections C-C and D-D with winter strategies" loading="lazy">
+<img class="top" src="img/innesto/section-summer.webp" alt="Sections C-C and D-D with summer strategies" loading="lazy">
+<span class="tag l">Summer</span><span class="tag r">Winter</span>
+<div class="bar"></div><div class="knob" aria-hidden="true">⇆</div>
+<input type="range" min="0" max="100" value="50" aria-label="Compare summer and winter sections">
+</div>
 </div>
 </div></section>
 
-<section class="band sec"><div class="wrap">
-<div class="n">Landscape</div>
+<section class="hscroll" id="landscape">
+<div class="pin">
+<div class="head"><div class="wrap" style="margin:0">
+<div class="lbl"><b>04 · Landscape</b></div>
 <h2>Small landscape devices bring water, nature and people together</h2>
-<div class="railnav"><button class="chip" id="prev" aria-label="Previous image">←</button><button class="chip" id="next" aria-label="Next image">→</button></div>
-<div class="rail" id="rail"></div>
-</div></section>
+</div></div>
+<div class="track" id="track"></div>
+<div class="bar2"><i></i></div>
+</div>
+</section>
 
 <nav class="pn"><a href="project.html#structural-weak-point-analyzer"><span>← Previous</span><b>Structural Weak-Point Analyzer</b></a><a href="project.html#porta-verde"><span>Next →</span><b>Porta Verde</b></a></nav>
 
@@ -136,26 +253,94 @@ figcaption{font-size:14px;color:var(--mute);padding-top:8px}
 </div>
 </div></footer>
 
-<div id="lb" role="dialog" aria-label="Image viewer"><div><img id="lbImg" alt=""><p id="lbCap"></p></div></div>
+<div id="zv" role="dialog" aria-label="Image viewer" aria-modal="true">
+<img id="zvImg" alt="">
+<button class="x" id="zvX" aria-label="Close viewer">✕</button>
+<div class="bar"><span id="zvCap"></span><div class="ctl"><button id="zvOut" aria-label="Zoom out">−</button><button id="zvFit">Fit</button><button id="zvIn" aria-label="Zoom in">+</button></div></div>
+</div>
 
 <script src="grid.js"></script>
+<script src="cursor.js"></script>
 <script>
 {
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 makeField(document.getElementById('field'),{colors:['#ffffff','#c9e3b8','#e6d36a']});
+
+/* context story */
+const CTX=[
+ ['context-map','Where','Between the lake and the parks','Ispra lies on the eastern shore of Lake Maggiore, between the water and the protected areas.'],
+ ['urban-to-local','Scale','From the town to the site','Zooming from the urban to the local scale, down to the former petrol station.'],
+ ['networks','Networks','Routes that break off','Infrastructural barriers and broken pedestrian routes cut the town apart.'],
+ ['uses','Uses','Activities that do not meet','Weak links between public spaces and local activities.'],
+ ['green-voids','Green voids','Habitats in pieces','The green and open spaces are fragmented.'],
+ ['volumes','Volumes','The built fabric','The built volumes around the site.']];
+const fr=document.getElementById('ctxFrame'),st=document.getElementById('ctxSteps'),cnt=document.getElementById('ctxCount');
+CTX.forEach(([f,k,h,p],i)=>{
+ const im=new Image();im.src=`img/innesto/${f}.webp`;im.alt=h;im.className='zoom'+(i?'':' on');fr.appendChild(im);
+ const s=document.createElement('div');s.className='step'+(i?'':' on');s.dataset.i=i;
+ s.innerHTML=`<img class="m zoom" src="img/innesto/${f}.webp" alt="${h}" loading="lazy"><div class="k">${String(i+1).padStart(2,'0')} · ${k}</div><h3>${h}</h3><p>${p}</p>`;
+ st.appendChild(s);
+});
+const imgs=[...fr.querySelectorAll('img')],steps=[...st.children];
+const setCtx=i=>{imgs.forEach((m,j)=>m.classList.toggle('on',j===i));steps.forEach((m,j)=>m.classList.toggle('on',j===i));cnt.textContent=`${i+1} / ${CTX.length}`};
+const ioCtx=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)setCtx(+e.target.dataset.i)}),{rootMargin:'-45% 0px -45% 0px'});
+steps.forEach(s=>ioCtx.observe(s));
+
+/* systems tabs */
+const tabs=[...document.querySelectorAll('#tabs button')],sys=[...document.querySelectorAll('#sysimg img')];
+const pick=i=>{tabs.forEach((b,j)=>{b.setAttribute('aria-selected',j===i);b.tabIndex=j===i?0:-1});sys.forEach((m,j)=>m.classList.toggle('on',j===i))};
+tabs.forEach((b,i)=>{b.addEventListener('click',()=>pick(i));b.addEventListener('mouseenter',()=>{if(matchMedia('(hover:hover)').matches)pick(i)})});
+document.getElementById('tabs').addEventListener('keydown',e=>{const i=tabs.findIndex(b=>b.getAttribute('aria-selected')==='true');let n=-1;if(e.key==='ArrowDown'||e.key==='ArrowRight')n=(i+1)%3;if(e.key==='ArrowUp'||e.key==='ArrowLeft')n=(i+2)%3;if(n>=0){e.preventDefault();pick(n);tabs[n].focus()}});
+
+/* compare slider */
+document.querySelectorAll('.cmp').forEach(c=>{const r=c.querySelector('input');const f=()=>c.style.setProperty('--x',r.value+'%');r.addEventListener('input',f);f()});
+
+/* landscape devices */
 const D=[['device-canopy','Hexagonal canopies collect rainwater above a local food market'],['device-pond','Shaded seating around a natural pond'],['device-splash','A splash garden under a rain-harvesting dome'],['device-workshop','Workshop and exhibition area under a light canopy'],['device-bike','Bike parking with a water-harvesting canopy and outdoor classroom']];
-const rail=document.getElementById('rail');
-rail.innerHTML=D.map(([f,c])=>`<figure><img class="zoom" src="img/innesto/${f}.webp" alt="${c}" loading="lazy"><figcaption>${c}</figcaption></figure>`).join('');
-const step=d=>{const w=rail.querySelector('figure').getBoundingClientRect().width+16;rail.scrollBy({left:d*w,behavior:'smooth'})};
-document.getElementById('prev').addEventListener('click',()=>step(-1));
-document.getElementById('next').addEventListener('click',()=>step(1));
-rail.addEventListener('keydown',e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
-const sb=document.getElementById('seasonBtns'),se=document.getElementById('season');
-sb.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;sb.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===b));se.classList.toggle('w',b.dataset.s==='w')});
-const lb=document.getElementById('lb'),li=document.getElementById('lbImg'),lc=document.getElementById('lbCap');
-document.addEventListener('click',e=>{const im=e.target.closest('img.zoom');
- if(im){const vis=im.closest('.season')?[...se.querySelectorAll('img')][se.classList.contains('w')?1:0]:im;li.src=vis.src;li.alt=vis.alt;lc.textContent=vis.alt;lb.classList.add('on');return}
- if(e.target.closest('#lb'))lb.classList.remove('on')});
-addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('on')});
+const tr=document.getElementById('track'),hs=document.getElementById('landscape');
+tr.innerHTML=D.map(([f,c],i)=>`<figure><img class="zoom" src="img/innesto/${f}.webp" alt="${c}"><figcaption><b>${String(i+1).padStart(2,'0')}</b>${c}</figcaption></figure>`).join('');
+const pinOK=()=>!reduce&&matchMedia('(min-width:801px)').matches;
+const sizeH=()=>{hs.style.height=pinOK()?(tr.scrollWidth-innerWidth+innerHeight)+'px':''};
+addEventListener('resize',sizeH);addEventListener('load',sizeH);sizeH();
+
+/* scroll-driven bits */
+const hero=document.getElementById('hero'),intro=document.getElementById('intro');
+const side=[...document.querySelectorAll('.side a')],secs=side.map(a=>document.querySelector(a.getAttribute('href')));
+let tick=false;
+const onScroll=()=>{tick=false;
+ const hr=hero.getBoundingClientRect(),span=Math.max(1,hr.height-innerHeight),p=Math.min(1,Math.max(0,-hr.top/span));
+ hero.style.setProperty('--p',p.toFixed(3));
+ document.body.classList.toggle('over',hr.bottom>60);
+ document.body.classList.toggle('inbody',intro.getBoundingClientRect().bottom<innerHeight*.5);
+ let cur=-1;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<innerHeight*.5)cur=i});side.forEach((a,i)=>a.classList.toggle('on',i===cur));
+ if(pinOK()){const r=hs.getBoundingClientRect(),max=Math.max(1,hs.offsetHeight-innerHeight),q=Math.min(1,Math.max(0,-r.top/max));
+  tr.style.transform=`translateX(${-q*Math.max(0,tr.scrollWidth-innerWidth)}px)`;hs.style.setProperty('--h',q.toFixed(3))}
+};
+addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(onScroll)}},{passive:true});
+addEventListener('resize',onScroll);onScroll();
+
+/* zoom viewer: wheel or pinch to zoom, drag to pan, double-click to toggle */
+const zv=document.getElementById('zv'),zi=document.getElementById('zvImg'),zc=document.getElementById('zvCap');
+let s=1,x=0,y=0,last=null,pts=new Map(),pd=0,opener=null;
+const ap=()=>{zi.style.transform=`translate(calc(-50% + ${x}px),calc(-50% + ${y}px)) scale(${s})`};
+const zoomAt=(k,cx,cy)=>{const ns=Math.min(8,Math.max(1,s*k));const ox=cx-innerWidth/2-x,oy=cy-innerHeight/2-y;x-=ox*(ns/s-1);y-=oy*(ns/s-1);s=ns;if(s===1){x=y=0}ap()};
+const open=im=>{opener=im;zi.src=im.currentSrc||im.src;zi.alt=im.alt;zc.textContent=im.alt;s=1;x=y=0;ap();zv.classList.add('on');document.getElementById('zvX').focus()};
+const close=()=>{zv.classList.remove('on');if(opener&&opener.focus)opener.focus()};
+document.addEventListener('click',e=>{const im=e.target.closest('img.zoom');if(im&&!zv.contains(im))open(im)});
+document.getElementById('zvX').addEventListener('click',close);
+document.getElementById('zvIn').addEventListener('click',()=>zoomAt(1.6,innerWidth/2,innerHeight/2));
+document.getElementById('zvOut').addEventListener('click',()=>zoomAt(1/1.6,innerWidth/2,innerHeight/2));
+document.getElementById('zvFit').addEventListener('click',()=>{s=1;x=y=0;ap()});
+zv.addEventListener('click',e=>{if(e.target===zv)close()});
+zv.addEventListener('wheel',e=>{e.preventDefault();zoomAt(e.deltaY<0?1.15:1/1.15,e.clientX,e.clientY)},{passive:false});
+zi.addEventListener('dblclick',e=>zoomAt(s>1?1/s:2.5,e.clientX,e.clientY));
+zi.addEventListener('pointerdown',e=>{zi.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);last=[e.clientX,e.clientY];zi.classList.add('drag');if(pts.size===2){const [a,b]=[...pts.values()];pd=Math.hypot(a[0]-b[0],a[1]-b[1])}});
+zi.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;pts.set(e.pointerId,[e.clientX,e.clientY]);
+ if(pts.size===2){const [a,b]=[...pts.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pd)zoomAt(d/pd,(a[0]+b[0])/2,(a[1]+b[1])/2);pd=d;return}
+ if(s>1){x+=e.clientX-last[0];y+=e.clientY-last[1];ap()}last=[e.clientX,e.clientY]});
+const up=e=>{pts.delete(e.pointerId);if(pts.size<2)pd=0;if(!pts.size)zi.classList.remove('drag')};
+zi.addEventListener('pointerup',up);zi.addEventListener('pointercancel',up);
+addEventListener('keydown',e=>{if(!zv.classList.contains('on'))return;if(e.key==='Escape')close();if(e.key==='+'||e.key==='=')zoomAt(1.4,innerWidth/2,innerHeight/2);if(e.key==='-')zoomAt(1/1.4,innerWidth/2,innerHeight/2)});
 }
 </script>
 </body>

@@ -10,6 +10,7 @@ Plain HTML, CSS and JavaScript. No installation needed: open `index.html` in a b
 | `innesto.html` | The INNESTO page, built by hand |
 | `style.css` | Shared styles (font, colours, spacing) |
 | `grid.js` | The generative line grid |
+| `cursor.js` | The light cursor trail that follows the mouse on every page |
 | `img/<project>/` | Images per project: `hero`, `diagram`, and `<section>-<n>` |
 
 ## Publishing on GitHub Pages
