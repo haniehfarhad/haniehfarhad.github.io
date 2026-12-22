@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Woven Facade · Hanieh Farhad</title>
+<meta name="claude:search" content="Project page for a woven facade on a residential tower by the sea, a computational design project: one folded C-module and a parametric Grasshopper and Python definition that weaves it across any massing. Renders and massing studies, a live weave in the browser that visitors can change with the same rules (module height, gap, diagonal step, tall columns, facing the sea), a scroll story through the design process diagrams and the Grasshopper definition, with a zoomable image viewer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+:root{--acc:#c0392b;--front:#e08a2e;--tall:#7d1d14;--paper:#f6f3ee}
+figure{margin:0}
+.zoom{cursor:zoom-in}
+.lbl{color:var(--acc);font-weight:500;font-size:14px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:10px}
+
+/* hero: the weave itself */
+.hero{position:relative;height:calc(100svh - 60px);min-height:520px;background:var(--paper);overflow:hidden}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hero .card{position:absolute;left:max(5vw,16px);bottom:clamp(24px,6vh,64px);background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);padding:clamp(18px,3vw,34px);border-radius:6px;max-width:640px;pointer-events:none}
+.hero h1{font-size:clamp(48px,8vw,112px)}
+.hero h1 small{display:block;font-size:.32em;color:var(--acc);letter-spacing:.06em;margin-bottom:8px}
+.hero .meta{display:flex;flex-wrap:wrap;gap:4px 28px;margin-top:14px;font-size:16px}
+.hero .meta span{color:var(--mute);margin-right:6px}
+.hero .hint{position:absolute;right:max(5vw,16px);top:18px;font-size:13px;color:var(--mute);background:var(--bg);padding:4px 12px;border-radius:99px}
+
+/* intro */
+.intro .wrap{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(28px,6vw,96px)}
+@media(max-width:800px){.intro .wrap{grid-template-columns:minmax(0,1fr)}}
+.intro .lead{font-size:clamp(24px,2.6vw,34px);line-height:1.25;max-width:none}
+.facts{display:grid;gap:16px;align-content:start}
+.facts div{border-top:2px solid var(--acc);padding-top:10px}
+.facts i{display:block;font-style:normal;color:var(--mute);font-size:14px}
+
+/* tower */
+.g2r{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2vw,24px);margin-top:24px}
+.g2r img{width:100%;border-radius:6px}
+.ms{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(20px,4vw,56px);align-items:center;margin-top:clamp(40px,6vw,80px)}
+.ms img{width:100%;border-radius:6px}
+.ms h3{font-size:clamp(22px,2.2vw,28px)}
+@media(max-width:800px){.g2r,.ms{grid-template-columns:minmax(0,1fr)}}
+/* options */
+.opt{margin-top:clamp(48px,7vw,96px)}
+.opt h3{font-size:clamp(22px,2.2vw,28px)}
+.otabs{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.otabs button{font:inherit;font-size:15px;min-height:44px;padding:0 18px 0 14px;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:10px}
+.otabs button i{width:14px;height:14px;border-radius:50%;background:var(--sw)}
+.otabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.ostage{position:relative;aspect-ratio:16/10;border-radius:6px;overflow:hidden;background:var(--soft)}
+.ostage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s}
+.ostage img.on{opacity:1}
+.othumbs{display:flex;gap:10px;margin-top:10px;overflow-x:auto;padding-bottom:4px}
+.othumbs button{flex:0 0 auto;width:clamp(84px,11vw,140px);aspect-ratio:4/3;padding:0;border:2px solid transparent;border-radius:4px;overflow:hidden;cursor:pointer;background:none}
+.othumbs button img{width:100%;height:100%;object-fit:cover;display:block}
+.othumbs button[aria-pressed=true]{border-color:var(--ink)}
+.ocap{font-size:15px;color:var(--mute);margin-top:8px}
+/* playground */
+.play{background:#16110f;color:#f3ece6}
+.play .lbl{color:#f0a070}
+.play p{color:rgba(243,236,230,.8)}
+.pg{display:grid;grid-template-columns:minmax(0,2fr) minmax(260px,1fr);gap:clamp(20px,3vw,40px);margin-top:24px;align-items:start}
+@media(max-width:860px){.pg{grid-template-columns:minmax(0,1fr)}}
+.pgc{position:relative;background:var(--paper);border-radius:6px;overflow:hidden;aspect-ratio:4/3}
+.pgc canvas{position:absolute;inset:0;width:100%;height:100%}
+.ctl{display:grid;gap:16px}
+.ctl label{display:grid;gap:4px;font-size:15px}
+.ctl .row{display:flex;justify-content:space-between;gap:10px}
+.ctl .row b{font-weight:500;color:#fff}
+.ctl .row span{color:rgba(243,236,230,.6);font-size:13px}
+.ctl input[type=range]{width:100%;accent-color:var(--front);min-height:28px}
+.presets{display:flex;flex-wrap:wrap;gap:8px}
+.presets button,.tog{font:inherit;font-size:14px;min-height:40px;padding:0 14px;border-radius:99px;border:1px solid rgba(255,255,255,.25);background:transparent;color:#f3ece6;cursor:pointer}
+.presets button:hover,.tog:hover{border-color:#fff}
+.tog[aria-pressed=true]{background:#f3ece6;color:#16110f}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:rgba(243,236,230,.75)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.formula{font-size:14px;color:rgba(243,236,230,.7);border-top:1px solid rgba(255,255,255,.15);padding-top:12px}
+.formula code{font-family:inherit;color:#fff}
+
+/* process scroll story */
+.story{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(24px,4vw,60px);align-items:start;margin-top:12px}
+.story .stage{position:sticky;top:80px;height:calc(100svh - 110px);display:grid;place-items:center}
+.story .frame{position:relative;width:100%;aspect-ratio:2200/1556;max-height:100%;border-radius:4px;overflow:hidden;background:#fff;box-shadow:0 0 0 1px var(--line)}
+.story .frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .6s,transform .8s;transform:scale(1.02);pointer-events:none}
+.story .frame img.on{opacity:1;transform:none;pointer-events:auto}
+.story .count{position:absolute;left:12px;bottom:10px;z-index:2;font-size:13px;background:var(--bg);padding:2px 10px;border-radius:99px}
+.steps{padding-block:16vh 30vh}
+.step{min-height:60vh;display:flex;flex-direction:column;justify-content:center;opacity:.28;transition:opacity .4s}
+.step.on{opacity:1}
+.step .k{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--acc);font-weight:500;letter-spacing:.06em;text-transform:uppercase}
+.step .k em{font-style:normal;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;border:1.5px solid var(--acc);font-size:15px;letter-spacing:0}
+.step.on .k em{background:var(--acc);color:#fff}
+.step h3{font-size:clamp(24px,2.3vw,30px);line-height:1.15;margin:10px 0}
+.step .tool{font-size:13px;color:var(--mute);border:1px solid var(--line);border-radius:99px;padding:2px 10px;align-self:flex-start}
+.step .m{display:none}
+@media(max-width:800px){.story{grid-template-columns:minmax(0,1fr)}.story .stage{display:none}.steps{padding:0}.step{min-height:0;opacity:1;margin-bottom:40px}.step .m{display:block;margin-bottom:14px;border-radius:4px;box-shadow:0 0 0 1px var(--line)}}
+
+.def{background:var(--soft)}
+.def img{width:100%;border-radius:4px;background:#fff}
+figcaption{font-size:14px;color:var(--mute);padding-top:8px}
+
+.pn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--line)}.pn a{text-decoration:none;padding:clamp(24px,4vw,48px) max(5vw,16px);display:grid;gap:6px}.pn a+a{text-align:right;border-left:1px solid var(--line)}.pn b{font-weight:500;font-size:clamp(20px,2.6vw,32px)}.pn span{color:var(--mute);font-size:14px}
+
+/* zoom viewer */
+#zv{position:fixed;inset:0;z-index:60;background:rgba(8,8,8,.95);display:none;overflow:hidden;touch-action:none}
+#zv.on{display:block}
+#zv img{position:absolute;left:50%;top:50%;max-width:94vw;max-height:84vh;transform-origin:center;cursor:grab;will-change:transform;transform:translate(-50%,-50%);background:#fff}
+#zv .bar{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px max(4vw,16px);color:#ddd;font-size:15px}
+#zv .zc{display:flex;gap:8px}
+#zv button{font:inherit;min-width:44px;min-height:44px;border-radius:99px;border:1px solid rgba(255,255,255,.3);background:rgba(0,0,0,.4);color:#fff;cursor:pointer;padding:0 14px}
+#zv .x{position:absolute;top:14px;right:max(4vw,16px)}
+</style>
+</head>
+<body>
+<nav class="top"><a class="me" href="index.html">Hanieh Farhad</a><div class="links"><a href="index.html#work">Work</a><a href="index.html#about">About</a><a href="#contact">Contact</a></div></nav>
+
+<header class="hero" id="hero" data-c="#c0392b">
+<canvas id="heroCv" aria-label="A woven facade pattern of folded C-shaped modules that lift as the mouse passes over them" role="img"></canvas>
+<div class="hint" aria-hidden="true">Move over the facade</div>
+<div class="card">
+<h1><small>Computational design · Grasshopper + Python</small>Woven Facade</h1>
+<div class="meta"><div><span>Type</span>Residential tower by the sea</div><div><span>Year</span>2026</div><div><span>Status</span>In progress, working title</div></div>
+</div>
+</header>
+
+<section class="band intro"><div class="wrap">
+<div>
+<p class="lead">A woven facade made of one folded C-module: from hand pattern studies in Rhino to one parametric definition that applies the weave to any massing.</p>
+<p>A C-shaped folded plate, with two horizontal arms in the slab zone and a vertical column with a return, is the only element. I first tested 17 weave patterns by hand on a test facade (satin, twill, basket, diagonal, tall modules) and chose study 12: a diagonal two-floor weave with three-floor tall modules on back and front lines. I then rebuilt the module in Grasshopper and wrote the rules in Python, so the same definition reads any massing option, turns every opening towards the sea, adapts to corners and tapered terraces, and builds the slabs, glass and mullions behind it. Changing a slider updates the whole facade.</p>
+</div>
+<div class="facts">
+<div><i>My role</i>Massing and facade design: the pattern studies and the parametric facade definition</div>
+<div><i>Tools</i>Rhino, Grasshopper, Python, Enscape</div>
+<div><i>Design loop</i>Review in Rhino and renders, adjust the sliders, the whole facade updates</div>
+</div>
+</div></section>
+
+<section class="band tower" id="tower"><div class="wrap">
+<div class="lbl">The tower</div>
+<h2>One element, woven around the whole building</h2>
+<div class="g2r">
+<figure><img class="zoom" src="img/woven-facade/render-1.webp" alt="The woven facade on the tower, with terraces and planting stepping down towards the trees" loading="lazy"><figcaption>The woven facade, with terraces stepping down</figcaption></figure>
+<figure><img class="zoom" src="img/woven-facade/render-2.webp" alt="The tower among pine trees with the sea behind" loading="lazy"><figcaption>Another massing option, among the pines with the sea behind</figcaption></figure>
+</div>
+<div class="ms">
+<div><div class="lbl" style="margin-top:8px">Massing options</div>
+<h3>Testing the massing before the facade</h3>
+<p>I studied and compared a series of massing options for daylight, circulation and sea views, checking the daylight with my own Daylight Slab Analyzer, before applying the weave. The same facade definition then runs on whichever option is chosen.</p></div>
+<figure><img class="zoom" src="img/woven-facade/massing-studies.webp" alt="Massing options as study models: aerial view, street view and view between the trees for each option" loading="lazy"><figcaption>Massing options as study models, each from above, from the street and between the trees. Work in progress.</figcaption></figure>
+</div>
+<div class="opt">
+<div class="lbl">Façade options</div>
+<h3>The same weave, three different skins</h3>
+<p>With the weave logic fixed, I tested how the façade reads in different materials and depths on the tower: a deep stone-coloured frame with planted terraces, a light perforated gold mesh, and a red perforated mesh with planters. Work in progress.</p>
+<div class="otabs" id="otabs" role="tablist" aria-label="Façade options"></div>
+<div class="ostage" id="ostage"></div>
+<div class="othumbs" id="othumbs"></div>
+<div class="ocap" id="ocap" aria-live="polite"></div>
+</div>
+</div></section>
+
+<section class="band play" id="play"><div class="wrap">
+<div class="lbl">Try the rules</div>
+<h2>The weave is only a few numbers</h2>
+<p>These are the same rhythm rules as in the Grasshopper definition. Change them and the facade rebuilds.</p>
+<div class="pg">
+<div class="pgc"><canvas id="pgCv" role="img" aria-label="Live facade elevation built from the rules on the right"></canvas></div>
+<div class="ctl" id="ctl">
+<div class="presets" aria-label="Presets"><button data-p="study12">Study 12</button><button data-p="calm">Calm</button><button data-p="dense">Dense</button><button data-p="random">Surprise me</button></div>
+<label><div class="row"><b>Seq</b><span>module height: <output id="oSeq">2</output> floors</span></div><input type="range" id="Seq" min="1" max="3" value="2"></label>
+<label><div class="row"><b>Gap</b><span><output id="oGap">1</output> free floors between modules</span></div><input type="range" id="Gap" min="0" max="3" value="1"></label>
+<label><div class="row"><b>Step</b><span>start shifts <output id="oStep">1</output> floor per column</span></div><input type="range" id="Step" min="0" max="3" value="1"></label>
+<label><div class="row"><b>Tall</b><span><output id="oTall">every 4th column</output></span></div><input type="range" id="Tall" min="0" max="6" value="4"></label>
+<label><div class="row"><b>TallF</b><span>tall module: <output id="oTallF">3</output> floors</span></div><input type="range" id="TallF" min="2" max="4" value="3"></label>
+<div><button class="tog" id="Mir" aria-pressed="false">Mirror: sea on the other side</button></div>
+<div class="legend"><span><i style="background:var(--acc)"></i>back line</span><span><i style="background:var(--front)"></i>front line</span><span><i style="background:var(--tall)"></i>tall module</span></div>
+<div class="formula">The diagonal: start floor = <code>column × Step mod (Seq + Gap)</code></div>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="process"><div class="wrap">
+<div class="lbl">Design process</div>
+<h2>From one element to a system, in seven steps</h2>
+<div class="story">
+<div class="stage"><div class="frame" id="frame"><span class="count" id="count" aria-hidden="true">1 / 8</span></div></div>
+<div class="steps" id="steps"></div>
+</div>
+</div></section>
+
+<section class="band def"><div class="wrap">
+<div class="lbl">The definition</div>
+<h2>One Grasshopper file, three Python components</h2>
+<p>Sliders are grouped in the order a designer adjusts them, and a saved state for each massing option restores every value. The outputs are baked to layers and rendered in Enscape.</p>
+<figure><img class="zoom" src="img/woven-facade/grasshopper.webp" alt="The Grasshopper definition: inputs, the module, weave and floors-and-glass components, and their outputs" loading="lazy"><figcaption>Click to zoom in.</figcaption></figure>
+</div></section>
+
+<nav class="pn" id="pn"></nav>
+
+<footer class="band" id="contact"><div class="wrap">
+<div class="big">Hanieh Farhad</div>
+<div class="contacts">
+<a href="mailto:haniehhffarhad@gmail.com">haniehhffarhad@gmail.com</a>
+<a href="https://www.linkedin.com/in/haniehfarhad/">LinkedIn · Hanieh Farhad</a>
+<a href="https://www.instagram.com/haniehhffarhad/">Instagram · @haniehhffarhad</a>
+</div>
+</div></footer>
+
+<div id="zv" role="dialog" aria-label="Image viewer" aria-modal="true">
+<img id="zvImg" alt="">
+<button class="x" id="zvX" aria-label="Close viewer">✕</button>
+<div class="bar"><span id="zvCap"></span><div class="zc"><button id="zvOut" aria-label="Zoom out">−</button><button id="zvFit">Fit</button><button id="zvIn" aria-label="Zoom in">+</button></div></div>
+</div>
+
+<script src="projects.js"></script>
+<script src="cursor.js"></script>
+<script>
+{
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const COL={back:'#c0392b',front:'#e08a2e',tall:'#7d1d14',edge:'rgba(40,20,15,.55)',grid:'rgba(0,0,0,.06)',paper:'#f6f3ee'};
+
+/* The weave, with the rules from the Grasshopper definition:
+   per column, modules of Seq floors with Gap free floors between them; the start shifts Step floors per column;
+   even columns are the back line, odd columns the front line; in every Tall-th column every 3rd module is TallF floors tall. */
+function layout(o,cols,floors){
+  const M=[],per=Math.max(1,o.Seq+o.Gap);
+  for(let c=0;c<cols;c++){
+    const tallCol=o.Tall>0&&c%o.Tall===o.Tall-1, tc=o.Tall>0?Math.floor(c/o.Tall):0;
+    let f=((c*o.Step)%per)-per*2,k=0;
+    while(f<floors){
+      const tall=tallCol&&k%3===tc%3, h=tall?o.TallF:o.Seq;
+      M.push({c,f,h,line:c%2,tall});
+      f+=h+o.Gap;k++;
+    }
+  }
+  return M;
+}
+function drawModule(g,m,x0,yb,cw,fh,mir,lift){
+  const top=yb-m.h*fh,t=Math.max(3,cw*.17),r=Math.min(t*1.4,cw*.3);
+  g.save();
+  if(mir){g.translate(x0+cw/2,0);g.scale(-1,1);g.translate(-(x0+cw/2),0)}
+  if(lift){g.translate(-lift*3,-lift*3);g.shadowColor='rgba(0,0,0,.25)';g.shadowBlur=10*lift;g.shadowOffsetX=lift*4;g.shadowOffsetY=lift*4}
+  const x1=x0+cw,yt=top+fh*.06,yB=yb-fh*.06;
+  g.beginPath();
+  g.moveTo(x0,yt);g.lineTo(x1-r,yt);g.quadraticCurveTo(x1,yt,x1,yt+r);g.lineTo(x1,yB-r);g.quadraticCurveTo(x1,yB,x1-r,yB);g.lineTo(x0,yB);
+  g.lineTo(x0,yB-t);g.lineTo(x1-t-r*.4,yB-t);g.quadraticCurveTo(x1-t,yB-t,x1-t,yB-t-r*.4);g.lineTo(x1-t,yt+t+r*.4);g.quadraticCurveTo(x1-t,yt+t,x1-t-r*.4,yt+t);g.lineTo(x0,yt+t);g.closePath();
+  g.fillStyle=m.tall?COL.tall:(m.line?COL.front:COL.back);g.fill();
+  g.shadowColor='transparent';g.lineWidth=1;g.strokeStyle=COL.edge;g.stroke();
+  // the return foot: a darker strip on the column
+  g.fillStyle='rgba(0,0,0,.18)';g.fillRect(x1-t*.38,yt+r*.6,t*.38,(yB-yt)-r*1.2);
+  g.restore();
+}
+function makeWeave(cv,opt){
+  const g=cv.getContext('2d');let W=0,H=0,o=Object.assign({Seq:2,Gap:1,Step:1,Tall:4,TallF:3,mir:false},opt.rules),
+      mx=-1e4,my=-1e4,lifts=new Map(),M=[],cw=0,fh=0,raf=0,born=0;
+  const size=()=>{const r=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;g.setTransform(d,0,0,d,0,0);
+    cw=opt.cell(W,H);fh=cw*.62;M=layout(o,Math.ceil(W/cw)+1,Math.ceil(H/fh)+2);draw(performance.now())};
+  const draw=t=>{
+    g.fillStyle=COL.paper;g.fillRect(0,0,W,H);
+    g.strokeStyle=COL.grid;g.lineWidth=1;g.beginPath();
+    for(let x=0;x<W;x+=cw){g.moveTo(x+.5,0);g.lineTo(x+.5,H)}for(let y=H;y>0;y-=fh){g.moveTo(0,y+.5);g.lineTo(W,y+.5)}g.stroke();
+    let busy=false;
+    const order=[...M].sort((a,b)=>a.line-b.line||(a.tall-b.tall));
+    for(const m of order){
+      const x0=m.c*cw-cw*.5,yb=H-m.f*fh;
+      if(born){const k=Math.min(1,Math.max(0,(t-born-(m.c+m.f)*18)/260));if(k<1)busy=true;if(k<=0)continue;g.globalAlpha=k}
+      let L=0;
+      if(opt.hover){const cx=x0+cw/2,cy=yb-m.h*fh/2,d=Math.hypot(mx-cx,my-cy),tg=Math.max(0,1-d/(cw*2.2));const key=m.c+'|'+m.f;const cur=lifts.get(key)||0;L=cur+(tg-cur)*.25;if(Math.abs(L-tg)>.01)busy=true;if(L>.01)lifts.set(key,L);else lifts.delete(key)}
+      drawModule(g,m,x0,yb,cw,fh,o.mir,L);g.globalAlpha=1;
+    }
+    if(born&&!busy)born=0;
+    raf=busy?requestAnimationFrame(draw):0;
+  };
+  const kick=()=>{if(!raf)raf=requestAnimationFrame(draw)};
+  new ResizeObserver(size).observe(cv);
+  if(opt.hover){
+    cv.parentElement.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top;if(!reduce)kick()});
+    cv.parentElement.addEventListener('pointerleave',()=>{mx=my=-1e4;kick()});
+  }
+  return {set(n,animate){Object.assign(o,n);M=layout(o,Math.ceil(W/cw)+1,Math.ceil(H/fh)+2);if(animate&&!reduce)born=performance.now();kick()},get:()=>o,
+          intro(){if(!reduce){born=performance.now();kick()}}};
+}
+
+const hero=makeWeave(document.getElementById('heroCv'),{hover:true,cell:(W,H)=>Math.max(44,Math.min(90,W/18))});
+hero.intro();
+
+/* playground */
+const pg=makeWeave(document.getElementById('pgCv'),{hover:false,cell:W=>Math.max(28,W/16)});
+const ids=['Seq','Gap','Step','Tall','TallF'],inp=Object.fromEntries(ids.map(k=>[k,document.getElementById(k)]));
+const out=()=>{const o=pg.get();document.getElementById('oSeq').value=o.Seq;document.getElementById('oGap').value=o.Gap;document.getElementById('oStep').value=o.Step;
+  document.getElementById('oTall').value=o.Tall?(o.Tall===1?'every column':'every '+o.Tall+(o.Tall===2?'nd':o.Tall===3?'rd':'th')+' column'):'no tall modules';document.getElementById('oTallF').value=o.TallF;inp.TallF.disabled=!o.Tall};
+ids.forEach(k=>inp[k].addEventListener('input',()=>{pg.set({[k]:+inp[k].value});out()}));
+const mir=document.getElementById('Mir');
+mir.addEventListener('click',()=>{const v=mir.getAttribute('aria-pressed')!=='true';mir.setAttribute('aria-pressed',v);pg.set({mir:v},true)});
+const P={study12:{Seq:2,Gap:1,Step:1,Tall:4,TallF:3},calm:{Seq:2,Gap:2,Step:0,Tall:0,TallF:3},dense:{Seq:1,Gap:0,Step:1,Tall:3,TallF:2}};
+document.querySelector('.presets').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  const r=b.dataset.p==='random'?{Seq:1+Math.floor(Math.random()*3),Gap:Math.floor(Math.random()*3),Step:Math.floor(Math.random()*4),Tall:[0,2,3,4,5][Math.floor(Math.random()*5)],TallF:2+Math.floor(Math.random()*3)}:P[b.dataset.p];
+  ids.forEach(k=>inp[k].value=r[k]);pg.set(r,true);out()});
+out();
+new IntersectionObserver((es,ob)=>{if(es[0].isIntersecting){pg.intro();ob.disconnect()}},{threshold:.35}).observe(document.getElementById('pgCv'));
+
+/* process story */
+const S=[
+ ['process','01 · 02','Pattern studies and selection','Rhino, by hand','Seventeen weave studies on a test facade: satin, twill, basket, diagonal and tall modules. Study 12 was chosen: a diagonal two-floor weave with three-floor tall modules on back and front lines.'],
+ ['module','03','The parametric module','Grasshopper','One folded C-shaped plate: two arms in the slab zone and a column with a return. Every dimension is a slider, so the module can be re-proportioned for each massing option.'],
+ ['weave-rules','04','Weave logic','Python','Each column is a stack of modules: Seq, Gap and Step set the rhythm and the diagonal; back and front lines alternate, and every Tall-th column gets tall modules.'],
+ ['join-rule','04','One continuous weave','Python','Front modules start on the rounded bottom of the back cup and return to the facade where the next back module begins. In plan it reads as one zig-zag line.'],
+ ['massing-columns','05','Apply to the massing','Python','Any massing is read as floors, split at its corners into facades, and each facade gets a whole number of columns, so the weave closes around the building.'],
+ ['facing-sea','05','Facing the sea','Python','For each column the script checks which side the sea is on and mirrors the module, so every opening looks towards the sea. Facades turned away get deeper cups.'],
+ ['tapered-massing','06','Adapt to terraces','Python','On a stepped mass each module checks the floors it covers: on gentle slopes it tilts, at a real setback it becomes a one-floor terrace module with a parapet and plants.'],
+ ['building-skin','07','Building skin','Grasshopper','A second component builds slabs, set-back glass and mullions from the same floors. The module arms sit flush in the slab zone, with a 2 cm gap to the mass.']];
+const fr=document.getElementById('frame'),st=document.getElementById('steps'),cnt=document.getElementById('count');
+S.forEach(([f,n,h,tool,p],i)=>{
+ const im=new Image();im.src=`img/woven-facade/${f}.webp`;im.alt=h;im.className='zoom'+(i?'':' on');if(i)im.loading='lazy';fr.appendChild(im);
+ const s=document.createElement('div');s.className='step'+(i?'':' on');s.dataset.i=i;
+ s.innerHTML=`<img class="m zoom" src="img/woven-facade/${f}.webp" alt="${h}" loading="lazy"><div class="k"><em>${n.split(' ')[0]}</em>${n.includes('·')?'Steps '+n:'Step '+n}</div><h3>${h}</h3><p>${p}</p><span class="tool">${tool}</span>`;
+ st.appendChild(s);
+});
+const imgs=[...fr.querySelectorAll('img')],steps=[...st.children];
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const i=+e.target.dataset.i;imgs.forEach((m,j)=>m.classList.toggle('on',j===i));steps.forEach((m,j)=>m.classList.toggle('on',j===i));cnt.textContent=`${i+1} / ${S.length}`}),{rootMargin:'-45% 0px -45% 0px'});
+steps.forEach(s=>io.observe(s));
+
+/* previous / next from the project list */
+const PR=window.PROJECTS||[],i=PR.findIndex(p=>p.slug==='woven-facade');
+if(i>=0){const href=p=>p.url||('project.html#'+p.slug),a=PR[(i-1+PR.length)%PR.length],b=PR[(i+1)%PR.length],e=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+ document.getElementById('pn').innerHTML=`<a href="${href(a)}"><span>← Previous</span><b>${e(a.name)}</b></a><a href="${href(b)}"><span>Next →</span><b>${e(b.name)}</b></a>`}
+
+/* zoom viewer */
+const zv=document.getElementById('zv'),zi=document.getElementById('zvImg'),zc=document.getElementById('zvCap');
+let s=1,x=0,y=0,last=null,pts=new Map(),pd=0,opener=null;
+const ap=()=>{zi.style.transform=`translate(calc(-50% + ${x}px),calc(-50% + ${y}px)) scale(${s})`};
+const zoomAt=(k,cx,cy)=>{const ns=Math.min(8,Math.max(1,s*k));const ox=cx-innerWidth/2-x,oy=cy-innerHeight/2-y;x-=ox*(ns/s-1);y-=oy*(ns/s-1);s=ns;if(s===1){x=y=0}ap()};
+const open=im=>{opener=im;zi.src=im.currentSrc||im.src;zi.alt=im.alt;zc.textContent=im.alt;s=1;x=y=0;ap();zv.classList.add('on');document.getElementById('zvX').focus()};
+const close=()=>{zv.classList.remove('on');if(opener&&opener.focus)opener.focus()};
+document.addEventListener('click',e=>{const im=e.target.closest('img.zoom');if(im&&!zv.contains(im))open(im)});
+document.getElementById('zvX').addEventListener('click',close);
+document.getElementById('zvIn').addEventListener('click',()=>zoomAt(1.6,innerWidth/2,innerHeight/2));
+document.getElementById('zvOut').addEventListener('click',()=>zoomAt(1/1.6,innerWidth/2,innerHeight/2));
+document.getElementById('zvFit').addEventListener('click',()=>{s=1;x=y=0;ap()});
+zv.addEventListener('click',e=>{if(e.target===zv)close()});
+zv.addEventListener('wheel',e=>{e.preventDefault();zoomAt(e.deltaY<0?1.15:1/1.15,e.clientX,e.clientY)},{passive:false});
+zi.addEventListener('dblclick',e=>zoomAt(s>1?1/s:2.5,e.clientX,e.clientY));
+zi.addEventListener('pointerdown',e=>{zi.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);last=[e.clientX,e.clientY];if(pts.size===2){const [a,b]=[...pts.values()];pd=Math.hypot(a[0]-b[0],a[1]-b[1])}});
+zi.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;pts.set(e.pointerId,[e.clientX,e.clientY]);
+ if(pts.size===2){const [a,b]=[...pts.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pd)zoomAt(d/pd,(a[0]+b[0])/2,(a[1]+b[1])/2);pd=d;return}
+ if(s>1){x+=e.clientX-last[0];y+=e.clientY-last[1];ap()}last=[e.clientX,e.clientY]});
+const up=e=>{pts.delete(e.pointerId);if(pts.size<2)pd=0};
+zi.addEventListener('pointerup',up);zi.addEventListener('pointercancel',up);
+addEventListener('keydown',e=>{if(!zv.classList.contains('on'))return;if(e.key==='Escape')close();if(e.key==='+'||e.key==='=')zoomAt(1.4,innerWidth/2,innerHeight/2);if(e.key==='-')zoomAt(1/1.4,innerWidth/2,innerHeight/2)});
+}
+
+/* façade options */
+{const O=[
+ {n:'Stone weave',sw:'#d8c8b0',imgs:[['option-stone-1','Stone weave, view from the town'],['option-stone-2','Stone weave, corner view'],['option-stone-3','Stone weave, from the street towards the sea'],['option-stone-4','Stone weave, the stepped side'],['option-stone-5','Stone weave, close-up of the planted terraces']]},
+ {n:'Gold mesh',sw:'#c9b06a',imgs:[['option-gold-1','Perforated gold mesh, street level']]},
+ {n:'Red mesh',sw:'#b3202a',imgs:[['option-red-1','Red perforated mesh among the pines'],['option-red-2','Red perforated mesh, close-up with planters']]}];
+const tb=document.getElementById('otabs'),st=document.getElementById('ostage'),th=document.getElementById('othumbs'),cp=document.getElementById('ocap');
+let cur=0;
+tb.innerHTML=O.map((o,i)=>`<button role="tab" aria-selected="${i?'false':'true'}" style="--sw:${o.sw}" data-c="${o.sw}" data-i="${i}"><i></i>${o.n}</button>`).join('');
+const showImg=j=>{const o=O[cur];st.querySelectorAll('img').forEach((m,k)=>m.classList.toggle('on',k===j));th.querySelectorAll('button').forEach((b,k)=>b.setAttribute('aria-pressed',k===j));cp.textContent=o.imgs[j][1]};
+const showOpt=i=>{cur=i;const o=O[i];tb.querySelectorAll('button').forEach((b,k)=>b.setAttribute('aria-selected',k===i));
+ st.innerHTML=o.imgs.map(([f,c],k)=>`<img class="zoom${k?'':' on'}" src="img/woven-facade/${f}.webp" alt="${c}">`).join('');
+ th.innerHTML=o.imgs.length>1?o.imgs.map(([f,c],k)=>`<button aria-pressed="${!k}" aria-label="${c}" data-j="${k}"><img src="img/woven-facade/${f}.webp" alt=""></button>`).join(''):'';
+ showImg(0)};
+tb.addEventListener('click',e=>{const b=e.target.closest('button');if(b)showOpt(+b.dataset.i)});
+th.addEventListener('click',e=>{const b=e.target.closest('button');if(b)showImg(+b.dataset.j)});
+showOpt(0);}
+</script>
+</body>
+</html>

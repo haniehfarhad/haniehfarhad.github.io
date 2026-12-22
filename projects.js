@@ -138,6 +138,39 @@ window.PROJECTS = [
   "gallery": false
  },
  {
+  "slug": "woven-facade",
+  "name": "Woven Facade",
+  "url": "woven-facade.html",
+  "cat": "Professional",
+  "c": "#c0392b",
+  "place": "Residential tower by the sea",
+  "year": "2026",
+  "sub": "Computational facade design, in progress",
+  "tags": [
+   "Computational"
+  ],
+  "text": "A woven facade made of one folded C-module, developed from hand pattern studies in Rhino into one parametric Grasshopper and Python definition that applies the weave to any massing.",
+  "role": "Massing studies and facade design: the pattern studies and the parametric facade definition.",
+  "facts": [
+   [
+    "Year",
+    "2026"
+   ],
+   [
+    "Tools",
+    "Rhino, Grasshopper, Python, Enscape"
+   ]
+  ],
+  "hero": {
+   "src": "img/woven-facade/render-1.webp",
+   "cap": "The woven facade on the tower"
+  },
+  "dg": "img/woven-facade/diagram.webp",
+  "sections": [],
+  "contain": false,
+  "gallery": false
+ },
+ {
   "slug": "centaurea",
   "name": "Centaurea",
   "cat": "Professional",
